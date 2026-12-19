@@ -897,3 +897,110 @@ test('10. parses structured instruction substeps and computes checklist selectio
   assert.match(sampleHtml, /Mark .* as gathered/);
 });
 
+test('11. renders Wave 2A upgraded pythagoras-tiles and seasons-tilt-globe SVG diagrams', () => {
+  const pythagorasHtml = renderToStaticMarkup(
+    createElement(ProjectVisualContent, {
+      visualKey: 'pythagoras-tiles',
+      alt: 'Pythagoras area-tile proof diagram',
+      title: 'Pythagoras',
+    }),
+  );
+  // Preserved core geometry & subtitle
+  assert.match(pythagorasHtml, /points="148,134 148,198 196,198"/);
+  assert.match(pythagorasHtml, /width="64" height="64"/);
+  assert.match(pythagorasHtml, /width="48" height="48"/);
+  assert.match(pythagorasHtml, /points="148,134 196,198 260,150 212,86"/);
+  assert.match(pythagorasHtml, /16 \+ 9 = 25 Square Units/);
+  // Internal unit grids, right-angle symbol, side labels, and 25-tile transfer caption
+  assert.match(pythagorasHtml, /data-component="right-angle-symbol"/);
+  assert.match(pythagorasHtml, /data-grid="leg-a-4x4"/);
+  assert.match(pythagorasHtml, /data-grid="leg-b-3x3"/);
+  assert.match(pythagorasHtml, /data-grid="hyp-c-5x5"/);
+  assert.match(pythagorasHtml, />a = 4</);
+  assert.match(pythagorasHtml, />b = 3</);
+  assert.match(pythagorasHtml, />c = 5</);
+  assert.match(pythagorasHtml, /25 transferable tiles \(16 blue \+ 9 green, 2\.95 cm each\)/);
+
+  const seasonsHtml = renderToStaticMarkup(
+    createElement(ProjectVisualContent, {
+      visualKey: 'seasons-tilt-globe',
+      alt: 'Earth seasons axial tilt diagram',
+      title: 'Seasons Globe',
+    }),
+  );
+  // Orbit ellipse & all 4 seasonal stations positioned directly on the ellipse rim
+  assert.match(seasonsHtml, /data-component="orbit-ellipse"[^>]*cx="200"[^>]*cy="158"[^>]*rx="122"[^>]*ry="50"/);
+  assert.match(seasonsHtml, /data-station="june-solstice" transform="translate\(78, 158\)"/);
+  assert.match(seasonsHtml, /data-station="september-equinox" transform="translate\(200, 208\)"/);
+  assert.match(seasonsHtml, /data-station="december-solstice" transform="translate\(322, 158\)"/);
+  assert.match(seasonsHtml, /data-station="march-equinox" transform="translate\(200, 108\)"/);
+  // Terminator shading on all 4 stations
+  for (const station of ['march-equinox', 'june-solstice', 'september-equinox', 'december-solstice']) {
+    assert.ok(seasonsHtml.includes(`data-terminator="${station}"`), `Missing terminator on ${station}`);
+  }
+  // Latitude arcs, Polaris reference, N/S poles, CCW orbit arrow, spin cue, and oblique-perspective note
+  assert.match(seasonsHtml, /data-latitudes="june-solstice"/);
+  assert.match(seasonsHtml, /data-latitudes="december-solstice"/);
+  assert.match(seasonsHtml, /data-component="polaris-reference"/);
+  assert.match(seasonsHtml, />Polaris</);
+  assert.match(seasonsHtml, />N</);
+  assert.match(seasonsHtml, />S</);
+  assert.match(seasonsHtml, /data-component="ccw-orbit-arrow"/);
+  assert.match(seasonsHtml, /CCW Orbit/);
+  assert.match(seasonsHtml, /data-component="earth-spin-cue"/);
+  assert.match(seasonsHtml, /Oblique perspective of a nearly circular orbit \(CCW from above North Pole\)/);
+  assert.match(seasonsHtml, /Latitude arcs: Equator \(solid\), Tropics \(dashed\), Polar circles \(dotted\)/);
+});
+
+test('12. renders Wave 2B upgraded faraday-induction and three-jar chromatography-strips SVG diagrams', () => {
+  const faradayHtml = renderToStaticMarkup(
+    createElement(ProjectVisualContent, {
+      visualKey: 'faraday-induction',
+      alt: 'Faraday induction diagram',
+      title: 'Faraday Induction',
+    }),
+  );
+  // Preserved magnet N-pole lock
+  assert.match(faradayHtml, /<rect x="62" y="144" width="34" height="26" rx="2" fill="#dc2626"/);
+  assert.match(faradayHtml, /<text x="79" y="161"[^>]*>N<\/text>/);
+  // T0, T100 Tap, T200 labels and markers
+  assert.match(faradayHtml, /data-component="coil-taps"/);
+  assert.match(faradayHtml, />T100 Tap</);
+  assert.match(faradayHtml, />T200</);
+  assert.match(faradayHtml, />T0</);
+  // Motion arrow, twisted leads, rim coil, deflection cue, and compass needle
+  assert.match(faradayHtml, /data-component="magnet-motion-arrow"/);
+  assert.match(faradayHtml, /Move In \/ Out/);
+  assert.match(faradayHtml, /data-component="twisted-leads"/);
+  assert.match(faradayHtml, />Twisted</);
+  assert.match(faradayHtml, /data-component="compass-rim-coil"/);
+  assert.match(faradayHtml, /data-component="deflection-cue"/);
+  assert.match(faradayHtml, /data-component="compass-needle"/);
+  assert.match(faradayHtml, />θ</);
+  assert.match(faradayHtml, />N</);
+  assert.match(faradayHtml, />S</);
+
+  const chromHtml = renderToStaticMarkup(
+    createElement(ProjectVisualContent, {
+      visualKey: 'chromatography-strips',
+      alt: 'Paper chromatography diagram',
+      title: 'Paper Chromatography',
+    }),
+  );
+  // Three separate jars/cups
+  assert.match(chromHtml, /data-jar="jar-black"/);
+  assert.match(chromHtml, /data-jar="jar-green"/);
+  assert.match(chromHtml, /data-jar="jar-brown"/);
+  // Reference annotations and Rf measurement cues
+  assert.match(chromHtml, /Solvent Front/);
+  assert.match(chromHtml, /Pencil Baseline/);
+  assert.match(chromHtml, /Water \(1 cm\)/);
+  assert.match(chromHtml, /0\.5 cm strip dip/);
+  assert.match(chromHtml, /data-component="rf-measurement-cues"/);
+  assert.match(chromHtml, />d_dye</);
+  assert.match(chromHtml, />d_solv</);
+  // Optional 4th trial and schematic disclaimer
+  assert.match(chromHtml, /Optional 4th trial: Purple \(spare strip\)/);
+  assert.match(chromHtml, /Schematic only — illustrated dye positions are not experimental results/);
+});
+

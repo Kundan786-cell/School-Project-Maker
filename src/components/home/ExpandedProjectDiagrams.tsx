@@ -1171,6 +1171,31 @@ export function ExpandedProjectDiagram({
           title="Faraday’s & Lenz’s Law Induction Coil"
           subtitle="100/200-Turn Tapped Coil & 40-Turn Compass"
         >
+          <defs>
+            <marker
+              id="faraday-motion-arrow"
+              viewBox="0 0 8 8"
+              refX="6"
+              refY="4"
+              markerWidth="5.5"
+              markerHeight="5.5"
+              orient="auto-start-reverse"
+            >
+              <path d="M 0 0 L 8 4 L 0 8 z" fill="#0f172a" />
+            </marker>
+            <marker
+              id="faraday-deflect-arrow"
+              viewBox="0 0 8 8"
+              refX="6"
+              refY="4"
+              markerWidth="4.5"
+              markerHeight="4.5"
+              orient="auto"
+            >
+              <path d="M 0 0 L 8 4 L 0 8 z" fill="#dc2626" />
+            </marker>
+          </defs>
+
           {/* Folded towel mat supporting horizontal coil tube */}
           <rect x="74" y="191" width="128" height="8" rx="3" fill="#cbd5e1" stroke="#94a3b8" strokeWidth="1" />
           <rect x="82" y="128" width="110" height="58" rx="6" fill="#f1f5f9" stroke="#94a3b8" strokeWidth="1.5" />
@@ -1185,12 +1210,45 @@ export function ExpandedProjectDiagram({
               strokeWidth="4"
             />
           ))}
-          {/* Accessible Turn 100 tap loop on pickup coil */}
-          <line x1="137" y1="126" x2="137" y2="112" stroke="#b45309" strokeWidth="2.2" />
-          <circle cx="137" cy="110" r="3" fill="#f59e0b" stroke="#78350f" strokeWidth="1" />
-          <text x="137" y="102" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="#78350f" fontFamily="IBM Plex Mono, monospace">
-            T100 Tap
-          </text>
+
+          {/* T0, T100, and T200 tap markers & labels on pickup coil */}
+          <g data-component="coil-taps">
+            {/* Accessible Turn 100 tap loop */}
+            <line x1="137" y1="126" x2="137" y2="112" stroke="#b45309" strokeWidth="2.2" />
+            <circle cx="137" cy="110" r="3" fill="#f59e0b" stroke="#78350f" strokeWidth="1" />
+            <text x="137" y="102" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="#78350f" fontFamily="IBM Plex Mono, monospace">
+              T100 Tap
+            </text>
+            {/* Turn 200 tap (top lead exit) */}
+            <circle cx="192" cy="138" r="2.8" fill="#f59e0b" stroke="#78350f" strokeWidth="1" />
+            <text x="197" y="130" textAnchor="start" fontSize="7.8" fontWeight="600" fill="#78350f" fontFamily="IBM Plex Mono, monospace">
+              T200
+            </text>
+            {/* Turn 0 tap (bottom lead exit) */}
+            <circle cx="192" cy="176" r="2.8" fill="#f59e0b" stroke="#78350f" strokeWidth="1" />
+            <text x="197" y="189" textAnchor="start" fontSize="7.8" fontWeight="600" fill="#78350f" fontFamily="IBM Plex Mono, monospace">
+              T0
+            </text>
+          </g>
+
+          {/* Magnet-motion direction arrow (horizontal plunge & withdrawal) */}
+          <g data-component="magnet-motion-arrow">
+            <line
+              x1="34"
+              y1="131"
+              x2="78"
+              y2="131"
+              stroke="#0f172a"
+              strokeWidth="1.5"
+              markerStart="url(#faraday-motion-arrow)"
+              markerEnd="url(#faraday-motion-arrow)"
+            />
+            <text x="56" y="122" textAnchor="middle" fontSize="7.6" fontWeight="600" fill="#0f172a" fontFamily="DM Sans, sans-serif">
+              Move In / Out
+            </text>
+          </g>
+
+          {/* Preserved exact bar magnet geometry & N-pole lock (projectDetail.test.ts:588-589) */}
           <rect x="28" y="144" width="34" height="26" rx="2" fill="#2563eb" />
           <rect x="62" y="144" width="34" height="26" rx="2" fill="#dc2626" />
           <text x="45" y="161" textAnchor="middle" fontSize="10" fill="#ffffff" fontWeight="600">
@@ -1199,49 +1257,289 @@ export function ExpandedProjectDiagram({
           <text x="79" y="161" textAnchor="middle" fontSize="10" fill="#ffffff" fontWeight="600">
             N
           </text>
-          <polyline points="192,138 256,138 256,118 344,118 344,198 256,198 256,176 192,176" fill="none" stroke="#b45309" strokeWidth="2.5" />
-          <circle cx="300" cy="158" r="36" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
-          {/* Vertical coil turns wrapped across compass housing */}
-          <line x1="296" y1="118" x2="296" y2="198" stroke="#b45309" strokeWidth="3" opacity="0.7" />
-          <line x1="304" y1="118" x2="304" y2="198" stroke="#b45309" strokeWidth="3" opacity="0.7" />
-          <line x1="278" y1="180" x2="322" y2="136" stroke="#dc2626" strokeWidth="3" />
-          <text x="300" y="220" textAnchor="middle" fontSize="9.5" fill="#475569" fontFamily="DM Sans, sans-serif">
+
+          {/* Forked untwisted coil-end leads (15-20 cm) transitioning into twisted 95 cm bench leads */}
+          <g data-component="twisted-leads" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            {/* Forked ends at T200 (192,138) and T0 (192,176) */}
+            <path d="M 192 138 L 210 155" stroke="#b45309" strokeWidth="2.1" />
+            <path d="M 192 176 L 210 159" stroke="#78350f" strokeWidth="2.1" />
+            {/* Braided twisted-pair segment (x=210..256) */}
+            <path
+              d="M 210 155 C 216 149, 222 165, 228 157 C 234 149, 240 165, 246 157 C 250 152, 253 156, 256 154"
+              stroke="#b45309"
+              strokeWidth="2.1"
+            />
+            <path
+              d="M 210 159 C 216 165, 222 149, 228 157 C 234 165, 240 149, 246 157 C 250 162, 253 158, 256 160"
+              stroke="#78350f"
+              strokeWidth="2.1"
+            />
+            <text x="233" y="143" textAnchor="middle" fontSize="7.0" fontWeight="600" fill="#78350f" fontFamily="DM Sans, sans-serif">
+              Twisted
+            </text>
+            {/* Outer loop feeding around the compass casing rim (never crossing dial/needle) */}
+            <path d="M 256 154 L 256 116 L 346 116 L 346 158" stroke="#b45309" strokeWidth="2.2" />
+            <path d="M 256 160 L 256 200 L 346 200 L 346 158" stroke="#78350f" strokeWidth="2.2" />
+          </g>
+
+          {/* Outer vertical 40-turn coil wraps flanking the compass housing rim (clear of dial) */}
+          <g data-component="compass-rim-coil" fill="none" stroke="#b45309" strokeWidth="2.2" strokeLinecap="round">
+            <path d="M 278 124 A 40 40 0 0 1 324 124" />
+            <path d="M 278 192 A 40 40 0 0 0 324 192" />
+          </g>
+
+          {/* Compass dial face (clean interior — zero overlapping copper wires) */}
+          <circle cx="301" cy="158" r="35" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
+          {/* Ambient North dashed reference line */}
+          <line x1="301" y1="127" x2="301" y2="189" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 2" />
+
+          {/* Deflection arc cue */}
+          <g data-component="deflection-cue">
+            <path
+              d="M 301 135 A 23 23 0 0 1 317 142"
+              fill="none"
+              stroke="#dc2626"
+              strokeWidth="1.2"
+              markerEnd="url(#faraday-deflect-arrow)"
+            />
+            <text x="308" y="133" textAnchor="start" fontSize="7.4" fontWeight="600" fill="#dc2626" fontFamily="IBM Plex Mono, monospace">
+              θ
+            </text>
+          </g>
+
+          {/* Compass needle (N/S) and center pivot */}
+          <g data-component="compass-needle">
+            <line x1="286" y1="173" x2="301" y2="158" stroke="#334155" strokeWidth="2.8" strokeLinecap="round" />
+            <line x1="301" y1="158" x2="316" y2="143" stroke="#dc2626" strokeWidth="2.8" strokeLinecap="round" />
+            <circle cx="301" cy="158" r="3" fill="#0f172a" stroke="#f8fafc" strokeWidth="0.9" />
+            <text x="319" y="143" textAnchor="start" fontSize="7.6" fontWeight="700" fill="#b91c1c" fontFamily="IBM Plex Mono, monospace">
+              N
+            </text>
+            <text x="283" y="182" textAnchor="middle" fontSize="7.6" fontWeight="700" fill="#334155" fontFamily="IBM Plex Mono, monospace">
+              S
+            </text>
+          </g>
+
+          <text x="301" y="218" textAnchor="middle" fontSize="9.2" fill="#475569" fontFamily="DM Sans, sans-serif">
             40-Turn Compass (85 cm Away)
           </text>
-          <text x="200" y="264" textAnchor="middle" fontSize="9" fill="#475569" fontFamily="DM Sans, sans-serif">
-            Horizontal Tube on Towel · 95 cm Twisted Compass Leads Reach T200 or T100
+          <text x="200" y="264" textAnchor="middle" fontSize="8.8" fill="#475569" fontFamily="DM Sans, sans-serif">
+            Horizontal Tube on Towel · 95 cm Twisted Leads (Forked at Coil) Reach T200 or T100
           </text>
         </DiagramFrame>
       );
 
-    case 'chromatography-strips':
+    case 'chromatography-strips': {
+      // Three separate clear jars/cups matching Step 3 (1 strip per container).
+      // Strip runs y=106..228 (122px); water sits y=216..242 (bottom 12px = 0.5 cm dip);
+      // pencil baseline at y=208 (strictly above water); solvent front at y=128.
+      const jars = [
+        {
+          id: 'jar-black',
+          cx: 112,
+          label: 'Black',
+          trial: 'Trial 1',
+          dots: [
+            { y: 142, color: '#2563eb' },
+            { y: 164, color: '#f59e0b' },
+            { y: 186, color: '#dc2626' },
+          ],
+        },
+        {
+          id: 'jar-green',
+          cx: 200,
+          label: 'Green',
+          trial: 'Trial 2',
+          dots: [
+            { y: 148, color: '#2563eb' },
+            { y: 182, color: '#eab308' },
+          ],
+        },
+        {
+          id: 'jar-brown',
+          cx: 288,
+          label: 'Brown',
+          trial: 'Trial 3',
+          dots: [
+            { y: 154, color: '#dc2626' },
+            { y: 190, color: '#78350f' },
+          ],
+        },
+      ];
       return (
         <DiagramFrame
           ariaLabel={ariaLabel}
           title="Paper Chromatography Separation"
-          subtitle="Rf = Distance Traveled by Dye / Solvent Front"
+          subtitle="Rf = d_dye / d_solvent · 3 Separate Jars/Cups"
         >
-          <rect x="86" y="102" width="228" height="156" rx="8" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.5" />
-          <rect x="92" y="216" width="216" height="36" fill="#e0f2fe" />
-          <line x1="76" y1="108" x2="324" y2="108" stroke="#ca8a04" strokeWidth="5" strokeLinecap="round" />
-          {[
-            { x: 126, dots: ['#2563eb', '#f59e0b', '#dc2626'], label: 'Black' },
-            { x: 190, dots: ['#2563eb', '#eab308'], label: 'Green' },
-            { x: 254, dots: ['#dc2626', '#78350f'], label: 'Brown' },
-          ].map((strip) => (
-            <g key={strip.label}>
-              <rect x={strip.x} y="108" width="24" height="132" fill="#f8fafc" stroke="#cbd5e1" />
-              <line x1={strip.x} y1="210" x2={strip.x + 24} y2="210" stroke="#94a3b8" strokeDasharray="2 2" />
-              {strip.dots.map((c, idx) => (
-                <circle key={c} cx={strip.x + 12} cy={136 + idx * 24} r="5" fill={c} />
+          <defs>
+            <marker
+              id="chrom-dim-arrow"
+              viewBox="0 0 8 8"
+              refX="4"
+              refY="4"
+              markerWidth="4.5"
+              markerHeight="4.5"
+              orient="auto-start-reverse"
+            >
+              <path d="M 0 1 L 8 4 L 0 7 z" fill="#0369a1" />
+            </marker>
+          </defs>
+
+          {/* Left reference annotations linked to Jar 1 */}
+          <g data-component="chromatography-annotations" fontFamily="DM Sans, sans-serif">
+            <line x1="76" y1="128" x2="100" y2="128" stroke="#0284c7" strokeWidth="0.9" strokeDasharray="2 1.5" />
+            <text x="73" y="127" textAnchor="end" fontSize="7.4" fontWeight="600" fill="#0369a1">
+              Solvent Front
+            </text>
+            <text x="73" y="136" textAnchor="end" fontSize="6.6" fill="#64748b">
+              (mark wet line)
+            </text>
+
+            <line x1="76" y1="208" x2="100" y2="208" stroke="#475569" strokeWidth="0.9" strokeDasharray="2 1.5" />
+            <text x="73" y="205" textAnchor="end" fontSize="7.3" fontWeight="600" fill="#334155">
+              Pencil Baseline
+            </text>
+            <text x="73" y="213" textAnchor="end" fontSize="6.6" fill="#64748b">
+              (2 cm above end)
+            </text>
+
+            <line x1="76" y1="224" x2="100" y2="224" stroke="#0284c7" strokeWidth="0.9" />
+            <text x="73" y="226" textAnchor="end" fontSize="6.9" fontWeight="600" fill="#0284c7">
+              Water (1 cm)
+            </text>
+            <text x="73" y="235" textAnchor="end" fontSize="6.5" fill="#475569">
+              0.5 cm strip dip
+            </text>
+          </g>
+
+          {/* Three separate clear jars/cups */}
+          {jars.map((jar) => (
+            <g key={jar.id} data-jar={jar.id}>
+              {/* Jar body */}
+              <rect
+                x={jar.cx - 28}
+                y="104"
+                width="56"
+                height="140"
+                rx="6"
+                fill="#ffffff"
+                stroke="#64748b"
+                strokeWidth="1.4"
+              />
+              {/* 1 cm water layer */}
+              <rect
+                data-layer="water"
+                x={jar.cx - 26}
+                y="216"
+                width="52"
+                height="26"
+                rx="3"
+                fill="#bae6fd"
+                fillOpacity="0.88"
+              />
+              {/* Filter paper strip (bottom 0.5 cm immersed, above jar bottom, clear of walls) */}
+              <rect
+                x={jar.cx - 11}
+                y="106"
+                width="22"
+                height="122"
+                fill="#f8fafc"
+                stroke="#94a3b8"
+                strokeWidth="0.9"
+              />
+              {/* Suspension pencil across jar rim + clip */}
+              <line
+                x1={jar.cx - 33}
+                y1="104"
+                x2={jar.cx + 33}
+                y2="104"
+                stroke="#ca8a04"
+                strokeWidth="4.2"
+                strokeLinecap="round"
+              />
+              <rect x={jar.cx - 4} y="99" width="8" height="8" rx="1" fill="#64748b" />
+              {/* Solvent front line */}
+              <line
+                data-marker="solvent-front"
+                x1={jar.cx - 11}
+                y1="128"
+                x2={jar.cx + 11}
+                y2="128"
+                stroke="#0284c7"
+                strokeWidth="1.1"
+                strokeDasharray="2.5 1.5"
+              />
+              {/* 2 cm pencil baseline strictly above water */}
+              <line
+                data-marker="pencil-baseline"
+                x1={jar.cx - 11}
+                y1="208"
+                x2={jar.cx + 11}
+                y2="208"
+                stroke="#475569"
+                strokeWidth="1"
+                strokeDasharray="2 1.5"
+              />
+              {/* Illustrative schematic dye bands */}
+              {jar.dots.map((d) => (
+                <circle key={`${jar.id}-${d.y}`} cx={jar.cx} cy={d.y} r="4.5" fill={d.color} />
               ))}
-              <text x={strip.x + 12} y="274" textAnchor="middle" fontSize="10" fill="#475569">
-                {strip.label}
+              <text x={jar.cx} y="256" textAnchor="middle" fontSize="8.8" fontWeight="600" fill="#0f172a" fontFamily="DM Sans, sans-serif">
+                {jar.label}
+              </text>
+              <text x={jar.cx} y="265" textAnchor="middle" fontSize="6.9" fill="#64748b" fontFamily="DM Sans, sans-serif">
+                {jar.trial}
               </text>
             </g>
           ))}
+
+          {/* Right-side Rf measurement brackets aligned to Jar 3 (Brown top red band y=154, baseline y=208, solvent front y=128) */}
+          <g data-component="rf-measurement-cues">
+            {/* Guide ticks from Jar 3 */}
+            <line x1="299" y1="128" x2="361" y2="128" stroke="#0284c7" strokeWidth="0.7" strokeDasharray="2 1.5" />
+            <line x1="293" y1="154" x2="329" y2="154" stroke="#b91c1c" strokeWidth="0.7" strokeDasharray="2 1.5" />
+            <line x1="299" y1="208" x2="361" y2="208" stroke="#475569" strokeWidth="0.7" strokeDasharray="2 1.5" />
+            {/* d_dye bracket */}
+            <line
+              x1="326"
+              y1="156"
+              x2="326"
+              y2="206"
+              stroke="#0369a1"
+              strokeWidth="1.2"
+              markerStart="url(#chrom-dim-arrow)"
+              markerEnd="url(#chrom-dim-arrow)"
+            />
+            <text x="331" y="183" textAnchor="start" fontSize="7.3" fontWeight="600" fill="#0369a1" fontFamily="IBM Plex Mono, monospace">
+              d_dye
+            </text>
+            {/* d_solvent bracket */}
+            <line
+              x1="359"
+              y1="130"
+              x2="359"
+              y2="206"
+              stroke="#0369a1"
+              strokeWidth="1.2"
+              markerStart="url(#chrom-dim-arrow)"
+              markerEnd="url(#chrom-dim-arrow)"
+            />
+            <text x="364" y="170" textAnchor="start" fontSize="7.1" fontWeight="600" fill="#0369a1" fontFamily="IBM Plex Mono, monospace">
+              d_solv
+            </text>
+          </g>
+
+          {/* Optional trial & schematic disclaimer */}
+          <text x="200" y="278" textAnchor="middle" fontSize="7.7" fill="#334155" fontFamily="DM Sans, sans-serif">
+            3 separate jars/cups · Optional 4th trial: Purple (spare strip)
+          </text>
+          <text x="200" y="290" textAnchor="middle" fontSize="7.3" fill="#64748b" fontFamily="DM Sans, sans-serif">
+            Schematic only — illustrated dye positions are not experimental results
+          </text>
         </DiagramFrame>
       );
+    }
 
     case 'conductivity-tester':
       return (
@@ -2015,7 +2313,15 @@ export function ExpandedProjectDiagram({
       );
     }
 
-    case 'pythagoras-tiles':
+    case 'pythagoras-tiles': {
+      // Exact 3-4-5 right triangle scaled by 16px/unit: 48 x 64 x 80
+      // Hypotenuse vector u = (9.6, 12.8) per unit; outward normal v = (12.8, -9.6) per unit
+      const hypOriginX = 148;
+      const hypOriginY = 134;
+      const ux = 9.6;
+      const uy = 12.8;
+      const vx = 12.8;
+      const vy = -9.6;
       return (
         <DiagramFrame
           ariaLabel={ariaLabel}
@@ -2024,23 +2330,101 @@ export function ExpandedProjectDiagram({
         >
           {/* Exact 3-4-5 right triangle scaled by 16px/unit: 48 x 64 x 80 */}
           <polygon points="148,134 148,198 196,198" fill="#e2e8f0" stroke="#0f172a" strokeWidth="2" />
-          {/* Exact 64 x 64 square on leg a = 4 units */}
+          {/* Right-angle square symbol at (148, 198) */}
+          <path
+            data-component="right-angle-symbol"
+            d="M 148 189 L 157 189 L 157 198"
+            fill="none"
+            stroke="#0f172a"
+            strokeWidth="1.3"
+          />
+
+          {/* Exact 64 x 64 square on leg a = 4 units with 4×4 internal unit grid */}
           <rect x="84" y="134" width="64" height="64" fill="#bae6fd" stroke="#0284c7" strokeWidth="1.5" />
-          {/* Exact 48 x 48 square on leg b = 3 units */}
+          <g data-grid="leg-a-4x4" stroke="#0284c7" strokeWidth="0.65" strokeOpacity="0.6">
+            {[1, 2, 3].map((i) => (
+              <line key={`va-${i}`} x1={84 + i * 16} y1={134} x2={84 + i * 16} y2={198} />
+            ))}
+            {[1, 2, 3].map((i) => (
+              <line key={`ha-${i}`} x1={84} y1={134 + i * 16} x2={148} y2={134 + i * 16} />
+            ))}
+          </g>
+
+          {/* Exact 48 x 48 square on leg b = 3 units with 3×3 internal unit grid */}
           <rect x="148" y="198" width="48" height="48" fill="#bbf7d0" stroke="#059669" strokeWidth="1.5" />
-          {/* Exact 80 x 80 rotated square on hypotenuse c = 5 units */}
+          <g data-grid="leg-b-3x3" stroke="#059669" strokeWidth="0.65" strokeOpacity="0.6">
+            {[1, 2].map((i) => (
+              <line key={`vb-${i}`} x1={148 + i * 16} y1={198} x2={148 + i * 16} y2={246} />
+            ))}
+            {[1, 2].map((i) => (
+              <line key={`hb-${i}`} x1={148} y1={198 + i * 16} x2={196} y2={198 + i * 16} />
+            ))}
+          </g>
+
+          {/* Exact 80 x 80 rotated square on hypotenuse c = 5 units with 5×5 internal unit grid */}
           <polygon points="148,134 196,198 260,150 212,86" fill="#fde68a" stroke="#d97706" strokeWidth="1.5" opacity="0.92" />
-          <text x="116" y="170" textAnchor="middle" fontSize="11" fontWeight="600" fill="#0369a1" fontFamily="IBM Plex Mono, monospace">
+          <g data-grid="hyp-c-5x5" stroke="#b45309" strokeWidth="0.65" strokeOpacity="0.55">
+            {[1, 2, 3, 4].map((i) => (
+              <line
+                key={`uc-${i}`}
+                x1={(hypOriginX + i * ux).toFixed(1)}
+                y1={(hypOriginY + i * uy).toFixed(1)}
+                x2={(hypOriginX + i * ux + 5 * vx).toFixed(1)}
+                y2={(hypOriginY + i * uy + 5 * vy).toFixed(1)}
+              />
+            ))}
+            {[1, 2, 3, 4].map((i) => (
+              <line
+                key={`vc-${i}`}
+                x1={(hypOriginX + i * vx).toFixed(1)}
+                y1={(hypOriginY + i * vy).toFixed(1)}
+                x2={(hypOriginX + i * vx + 5 * ux).toFixed(1)}
+                y2={(hypOriginY + i * vy + 5 * uy).toFixed(1)}
+              />
+            ))}
+          </g>
+
+          {/* Clean contrast pills for square area formulas */}
+          <rect x="97" y="157" width="38" height="17" rx="3" fill="#f0f9ff" fillOpacity="0.9" />
+          <text x="116" y="169" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#0369a1" fontFamily="IBM Plex Mono, monospace">
             4²=16
           </text>
-          <text x="172" y="226" textAnchor="middle" fontSize="11" fontWeight="600" fill="#047857" fontFamily="IBM Plex Mono, monospace">
+          <rect x="155" y="213" width="34" height="17" rx="3" fill="#f0fdf4" fillOpacity="0.9" />
+          <text x="172" y="225" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#047857" fontFamily="IBM Plex Mono, monospace">
             3²=9
           </text>
-          <text x="204" y="146" textAnchor="middle" fontSize="11" fontWeight="600" fill="#92400e" fontFamily="IBM Plex Mono, monospace">
+          <rect x="185" y="133" width="38" height="17" rx="3" fill="#fffbeb" fillOpacity="0.92" />
+          <text x="204" y="145" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#92400e" fontFamily="IBM Plex Mono, monospace">
             5²=25
+          </text>
+
+          {/* Side labels: a = 4, b = 3, c = 5 */}
+          <text x="76" y="165" textAnchor="end" fontSize="10.5" fontWeight="700" fill="#0369a1" fontFamily="IBM Plex Mono, monospace">
+            a = 4
+          </text>
+          <text x="76" y="177" textAnchor="end" fontSize="8.5" fill="#475569" fontFamily="DM Sans, sans-serif">
+            (12 cm)
+          </text>
+          <text x="172" y="260" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#047857" fontFamily="IBM Plex Mono, monospace">
+            b = 3
+          </text>
+          <text x="206" y="260" textAnchor="start" fontSize="8.5" fill="#475569" fontFamily="DM Sans, sans-serif">
+            (9 cm)
+          </text>
+          <text x="249" y="109" textAnchor="start" fontSize="10.5" fontWeight="700" fill="#92400e" fontFamily="IBM Plex Mono, monospace">
+            c = 5
+          </text>
+          <text x="249" y="121" textAnchor="start" fontSize="8.5" fill="#475569" fontFamily="DM Sans, sans-serif">
+            (15 cm)
+          </text>
+
+          {/* Transfer design note */}
+          <text x="200" y="283" textAnchor="middle" fontSize="8.8" fill="#475569" fontFamily="DM Sans, sans-serif">
+            25 transferable tiles (16 blue + 9 green, 2.95 cm each) · 5×5 tray fill
           </text>
         </DiagramFrame>
       );
+    }
 
     case 'galton-binomial-board': {
       // 30 × 42 cm × 5 mm foam-board base, funnel, 7 mm notched side guiding rails (1.2 cm × 7 mm stop notches),
@@ -2274,34 +2658,255 @@ export function ExpandedProjectDiagram({
         </DiagramFrame>
       );
 
-    case 'seasons-tilt-globe':
+    case 'seasons-tilt-globe': {
+      // North-polar oblique viewpoint, CCW orbit:
+      // June (left) -> September (front/bottom) -> December (right) -> March (back/top)
+      // All 4 stations sit directly on ellipse cx=200, cy=158, rx=122, ry=50.
       return (
         <DiagramFrame
           ariaLabel={ariaLabel}
           title="23.5° Axial Tilt & Earth Seasons Model"
-          subtitle="Solstices & Equinoxes Around Central 3V LED Sun"
+          subtitle="Solstices & Equinoxes · North-Polar Oblique View · 3V LED Sun"
         >
-          <ellipse cx="200" cy="172" rx="136" ry="62" fill="none" stroke="#94a3b8" strokeDasharray="5 4" strokeWidth="1.5" />
-          <circle cx="200" cy="172" r="22" fill="#f59e0b" />
-          <g transform="translate(80, 172)">
-            <circle cx="0" cy="0" r="18" fill="#38bdf8" stroke="#0369a1" strokeWidth="1.5" />
-            <line x1="-10" y1="24" x2="10" y2="-24" stroke="#0f172a" strokeWidth="2" />
+          <defs>
+            <marker
+              id="seasons-orbit-arrow"
+              viewBox="0 0 8 8"
+              refX="6"
+              refY="4"
+              markerWidth="6"
+              markerHeight="6"
+              orient="auto"
+            >
+              <path d="M 0 0 L 8 4 L 0 8 z" fill="#0369a1" />
+            </marker>
+            <marker
+              id="seasons-polaris-arrow"
+              viewBox="0 0 8 8"
+              refX="6"
+              refY="4"
+              markerWidth="5"
+              markerHeight="5"
+              orient="auto"
+            >
+              <path d="M 0 0 L 8 4 L 0 8 z" fill="#475569" />
+            </marker>
+            <clipPath id="seasons-june-clip">
+              <circle cx="0" cy="0" r="20" />
+            </clipPath>
+            <clipPath id="seasons-dec-clip">
+              <circle cx="0" cy="0" r="20" />
+            </clipPath>
+            <clipPath id="seasons-eq-clip">
+              <circle cx="0" cy="0" r="14" />
+            </clipPath>
+          </defs>
+
+          {/* Oblique projection of nearly circular Earth orbit */}
+          <ellipse
+            data-component="orbit-ellipse"
+            cx="200"
+            cy="158"
+            rx="122"
+            ry="50"
+            fill="none"
+            stroke="#94a3b8"
+            strokeDasharray="5 4"
+            strokeWidth="1.4"
+          />
+
+          {/* CCW orbital direction arrows (upper-left: March->June; lower-right: Sept->Dec) */}
+          <path
+            data-component="ccw-orbit-arrow"
+            d="M 121.6 119.7 A 122 50 0 0 0 92.3 134.5"
+            fill="none"
+            stroke="#0369a1"
+            strokeWidth="1.6"
+            markerEnd="url(#seasons-orbit-arrow)"
+          />
+          <path
+            data-component="ccw-orbit-arrow-2"
+            d="M 278.4 196.3 A 122 50 0 0 0 307.7 181.5"
+            fill="none"
+            stroke="#0369a1"
+            strokeWidth="1.6"
+            markerEnd="url(#seasons-orbit-arrow)"
+          />
+          <text x="112" y="114" textAnchor="end" fontSize="8" fontWeight="600" fill="#0369a1" fontFamily="DM Sans, sans-serif">
+            CCW Orbit
+          </text>
+
+          {/* Parallel Polaris reference arrow (23.5° right of vertical) */}
+          <g data-component="polaris-reference">
+            <line
+              x1="325"
+              y1="108"
+              x2="339"
+              y2="76"
+              stroke="#475569"
+              strokeWidth="1.3"
+              strokeDasharray="3 2"
+              markerEnd="url(#seasons-polaris-arrow)"
+            />
+            <text x="344" y="81" textAnchor="start" fontSize="7.8" fontWeight="600" fill="#334155" fontFamily="DM Sans, sans-serif">
+              Polaris
+            </text>
+            <text x="344" y="91" textAnchor="start" fontSize="7" fill="#64748b" fontFamily="IBM Plex Mono, monospace">
+              (23.5°)
+            </text>
           </g>
-          <g transform="translate(320, 172)">
-            <circle cx="0" cy="0" r="18" fill="#38bdf8" stroke="#0369a1" strokeWidth="1.5" />
-            <line x1="-10" y1="24" x2="10" y2="-24" stroke="#0f172a" strokeWidth="2" />
+
+          {/* Central 3V LED Sun */}
+          <circle cx="200" cy="158" r="24" fill="#fef3c7" stroke="#f59e0b" strokeWidth="0.8" />
+          <circle cx="200" cy="158" r="17" fill="#f59e0b" />
+          <text x="200" y="161" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#78350f" fontFamily="DM Sans, sans-serif">
+            Sun
+          </text>
+
+          {/* MARCH EQUINOX (back/top, 12 o'clock on ellipse rim: 200, 108) */}
+          <text x="200" y="79" textAnchor="middle" fontSize="8.6" fontWeight="600" fill="#0f172a" fontFamily="DM Sans, sans-serif">
+            March Equinox (Mar 21 · Equal Day/Night)
+          </text>
+          <g data-station="march-equinox" transform="translate(200, 108)">
+            <circle cx="0" cy="0" r="14" fill="#38bdf8" stroke="#0369a1" strokeWidth="1.3" />
+            {/* Far/top half shaded (night), Sun-facing lower half lit */}
+            <path
+              data-terminator="march-equinox"
+              d="M -14 0 A 14 14 0 0 1 14 0 Z"
+              fill="#0f172a"
+              fillOpacity="0.42"
+              clipPath="url(#seasons-eq-clip)"
+            />
+            <g transform="rotate(23.5)">
+              <path d="M -14 0 Q 0 3 14 0" fill="none" stroke="#f8fafc" strokeWidth="0.9" />
+            </g>
+            <line x1="-7.6" y1="17.4" x2="7.6" y2="-17.4" stroke="#0f172a" strokeWidth="1.5" />
+            <text x="11" y="-14" textAnchor="start" fontSize="6.8" fontWeight="700" fill="#0f172a" fontFamily="IBM Plex Mono, monospace">
+              N
+            </text>
+            <text x="-11" y="20" textAnchor="end" fontSize="6.8" fontWeight="700" fill="#0f172a" fontFamily="IBM Plex Mono, monospace">
+              S
+            </text>
           </g>
-          <text x="80" y="216" textAnchor="middle" fontSize="10" fill="#0f172a">
+
+          {/* JUNE SOLSTICE (left, 9 o'clock on ellipse rim: 78, 158) */}
+          <g data-station="june-solstice" transform="translate(78, 158)">
+            <circle cx="0" cy="0" r="20" fill="#38bdf8" stroke="#0369a1" strokeWidth="1.4" />
+            {/* Left half shaded (night), right Sun-facing half lit */}
+            <path
+              data-terminator="june-solstice"
+              d="M 0 -20 A 20 20 0 0 0 0 20 Z"
+              fill="#0f172a"
+              fillOpacity="0.45"
+              clipPath="url(#seasons-june-clip)"
+            />
+            {/* Latitude arcs rotated with 23.5° tilted axis */}
+            <g data-latitudes="june-solstice" transform="rotate(23.5)">
+              <path d="M -8.0 -18.3 Q 0 -16.8 8.0 -18.3" fill="none" stroke="#e0f2fe" strokeWidth="0.9" strokeDasharray="1.5 1.2" />
+              <path d="M -18.3 -8.0 Q 0 -5.2 18.3 -8.0" fill="none" stroke="#fde68a" strokeWidth="0.9" strokeDasharray="2.5 1.5" />
+              <path d="M -20 0 Q 0 3.5 20 0" fill="none" stroke="#f8fafc" strokeWidth="1.15" />
+              <path d="M -18.3 8.0 Q 0 10.8 18.3 8.0" fill="none" stroke="#fde68a" strokeWidth="0.9" strokeDasharray="2.5 1.5" />
+              <path d="M -8.0 18.3 Q 0 19.8 8.0 18.3" fill="none" stroke="#cbd5e1" strokeWidth="0.9" strokeDasharray="1.5 1.2" />
+            </g>
+            {/* Parallel 23.5° tilted axis leaning right toward Sun */}
+            <line x1="-10.3" y1="23.8" x2="10.3" y2="-23.8" stroke="#0f172a" strokeWidth="1.8" />
+            {/* Daily CCW spin cue near North Pole */}
+            <path
+              data-component="earth-spin-cue"
+              d="M 4.5 -24.5 A 6.5 2.7 18 1 0 15.8 -20.5"
+              fill="none"
+              stroke="#0369a1"
+              strokeWidth="1.1"
+              markerEnd="url(#seasons-orbit-arrow)"
+            />
+            <text x="17" y="-26" textAnchor="start" fontSize="7.4" fontWeight="700" fill="#0f172a" fontFamily="IBM Plex Mono, monospace">
+              N
+            </text>
+            <text x="-13.5" y="29" textAnchor="end" fontSize="7.4" fontWeight="700" fill="#0f172a" fontFamily="IBM Plex Mono, monospace">
+              S
+            </text>
+          </g>
+          <text x="72" y="205" textAnchor="middle" fontSize="9.0" fontWeight="600" fill="#0f172a" fontFamily="DM Sans, sans-serif">
             June Solstice
           </text>
-          <text x="320" y="216" textAnchor="middle" fontSize="10" fill="#0f172a">
+          <text x="72" y="216" textAnchor="middle" fontSize="7.3" fill="#475569" fontFamily="DM Sans, sans-serif">
+            (Jun 21 · N tilted to Sun)
+          </text>
+
+          {/* SEPTEMBER EQUINOX (front/bottom, 6 o'clock on ellipse rim: 200, 208) */}
+          <g data-station="september-equinox" transform="translate(200, 208)">
+            <circle cx="0" cy="0" r="14" fill="#38bdf8" stroke="#0369a1" strokeWidth="1.3" />
+            {/* Near/bottom half shaded (night), Sun-facing upper half lit */}
+            <path
+              data-terminator="september-equinox"
+              d="M -14 0 A 14 14 0 0 0 14 0 Z"
+              fill="#0f172a"
+              fillOpacity="0.42"
+              clipPath="url(#seasons-eq-clip)"
+            />
+            <g transform="rotate(23.5)">
+              <path d="M -14 0 Q 0 3 14 0" fill="none" stroke="#f8fafc" strokeWidth="0.9" />
+            </g>
+            <line x1="-7.6" y1="17.4" x2="7.6" y2="-17.4" stroke="#0f172a" strokeWidth="1.5" />
+            <text x="11" y="-13" textAnchor="start" fontSize="6.8" fontWeight="700" fill="#0f172a" fontFamily="IBM Plex Mono, monospace">
+              N
+            </text>
+            <text x="-11" y="20" textAnchor="end" fontSize="6.8" fontWeight="700" fill="#0f172a" fontFamily="IBM Plex Mono, monospace">
+              S
+            </text>
+          </g>
+          <text x="200" y="241" textAnchor="middle" fontSize="8.6" fontWeight="600" fill="#0f172a" fontFamily="DM Sans, sans-serif">
+            September Equinox (Sep 23 · Equal Day/Night)
+          </text>
+
+          {/* DECEMBER SOLSTICE (right, 3 o'clock on ellipse rim: 322, 158) */}
+          <g data-station="december-solstice" transform="translate(322, 158)">
+            <circle cx="0" cy="0" r="20" fill="#38bdf8" stroke="#0369a1" strokeWidth="1.4" />
+            {/* Right half shaded (night), left Sun-facing half lit */}
+            <path
+              data-terminator="december-solstice"
+              d="M 0 -20 A 20 20 0 0 1 0 20 Z"
+              fill="#0f172a"
+              fillOpacity="0.45"
+              clipPath="url(#seasons-dec-clip)"
+            />
+            {/* Latitude arcs rotated with 23.5° tilted axis */}
+            <g data-latitudes="december-solstice" transform="rotate(23.5)">
+              <path d="M -8.0 -18.3 Q 0 -16.8 8.0 -18.3" fill="none" stroke="#cbd5e1" strokeWidth="0.9" strokeDasharray="1.5 1.2" />
+              <path d="M -18.3 -8.0 Q 0 -5.2 18.3 -8.0" fill="none" stroke="#fde68a" strokeWidth="0.9" strokeDasharray="2.5 1.5" />
+              <path d="M -20 0 Q 0 3.5 20 0" fill="none" stroke="#f8fafc" strokeWidth="1.15" />
+              <path d="M -18.3 8.0 Q 0 10.8 18.3 8.0" fill="none" stroke="#fde68a" strokeWidth="0.9" strokeDasharray="2.5 1.5" />
+              <path d="M -8.0 18.3 Q 0 19.8 8.0 18.3" fill="none" stroke="#e0f2fe" strokeWidth="0.9" strokeDasharray="1.5 1.2" />
+            </g>
+            {/* Parallel 23.5° tilted axis leaning right away from Sun */}
+            <line x1="-10.3" y1="23.8" x2="10.3" y2="-23.8" stroke="#0f172a" strokeWidth="1.8" />
+            <text x="14" y="-23" textAnchor="start" fontSize="7.4" fontWeight="700" fill="#0f172a" fontFamily="IBM Plex Mono, monospace">
+              N
+            </text>
+            <text x="-13.5" y="29" textAnchor="end" fontSize="7.4" fontWeight="700" fill="#0f172a" fontFamily="IBM Plex Mono, monospace">
+              S
+            </text>
+          </g>
+          <text x="328" y="205" textAnchor="middle" fontSize="9.0" fontWeight="600" fill="#0f172a" fontFamily="DM Sans, sans-serif">
             Dec Solstice
           </text>
-          <text x="200" y="264" textAnchor="middle" fontSize="10" fill="#475569">
+          <text x="328" y="216" textAnchor="middle" fontSize="7.3" fill="#475569" fontFamily="DM Sans, sans-serif">
+            (Dec 22 · S tilted to Sun)
+          </text>
+
+          {/* Compact latitude & terminator legend + oblique-perspective note */}
+          <text x="200" y="261" textAnchor="middle" fontSize="8.3" fill="#475569" fontFamily="DM Sans, sans-serif">
+            Oblique perspective of a nearly circular orbit (CCW from above North Pole)
+          </text>
+          <text x="200" y="274" textAnchor="middle" fontSize="7.6" fill="#64748b" fontFamily="DM Sans, sans-serif">
+            Latitude arcs: Equator (solid), Tropics (dashed), Polar circles (dotted) · Shaded half = night
+          </text>
+          <text x="200" y="286" textAnchor="middle" fontSize="8.0" fontWeight="600" fill="#0f172a" fontFamily="DM Sans, sans-serif">
             Parallel 23.5° Tilt Drives Seasonal Sunlight Angle
           </text>
         </DiagramFrame>
       );
+    }
 
     case 'aqi-particulate-chart':
       return (

@@ -602,7 +602,7 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
     safetyInstructions: [
       'Never point the sighting straw toward the sun or bright spotlights while taking elevation readings.',
       'Perform outdoor measurements on flat, traffic-free school grounds away from stairs or ledges.',
-      'Ask an adult or teacher before using a pin or awl to pierce the cardboard pivot hole.',
+      'An adult must pierce the cardboard pivot hole using a pin or awl before student assembly.',
     ],
     imageReferences: [
       {
@@ -642,7 +642,7 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
         estimatedPriceInr: 35,
       },
       {
-        name: 'Fine-tip waterproof markers and colored pencils',
+        name: 'Fine-tip low-odor water-based markers and colored pencils',
         quantity: 1,
         unit: 'set',
         estimatedPriceInr: 75,
@@ -677,20 +677,20 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
         stepNumber: 3,
         title: 'Illustrate the percolation filter pit and aquifer',
         instruction:
-          'Draw a subsurface recharge pit filled with distinct layers of boulders, gravel, and coarse sand leading down into porous soil and the local groundwater aquifer.',
+          'Draw a subsurface recharge pit showing top-down filtration layers—coarse sand at the top, gravel in the middle, and boulders at the bottom—leading down into porous soil and the local groundwater aquifer.',
         tip: 'Use consistent directional blue arrows for water flow and clear color coding for soil strata.',
       },
       {
         stepNumber: 4,
         title: 'Add concise callout annotations and runoff formula',
         instruction:
-          'Label each stage clearly and include the standard estimation formula: Potential Harvested Water (liters) = Roof Area (m²) × Annual Rainfall (mm) × Runoff Coefficient.',
+          'Label each stage clearly and include the standard estimation formula: Potential Harvested Water (litres) = Roof Area (m²) × Annual Rainfall (mm) × Runoff Coefficient (since 1 m² × 1 mm rainfall = 1 litre). Note that runoff coefficients are site-specific—not a single universal number—varying with roof material, slope, and surface condition, and account for water losses including evaporation, splash, absorption, and first-flush diversion.',
       },
       {
         stepNumber: 5,
         title: 'Ink final lines and review readability',
         instruction:
-          'Trace clean guidelines with waterproof markers, erase stray pencil marks, and verify every heading is legible from at least 1.5 meters away for classroom display.',
+          'Trace clean guidelines with low-odor water-based markers, erase stray pencil marks, and verify every heading is legible from at least 1.5 meters away for classroom display.',
       },
     ],
     educationalExplanation:
@@ -812,9 +812,9 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
     ],
     safetyInstructions: [
       'Use shatter-resistant 7 × 5 cm acrylic mirrors wherever possible and inspect them carefully—never assemble or handle a cracked, chipped, or damaged mirror.',
-      'Handle mirror edges carefully; if substituting thin glass mirrors, wrap all sharp edges completely in masking tape before assembly.',
+      'Handle acrylic mirror edges carefully; if substituting thin glass mirrors, an adult must handle the glass pieces and sharp edges and wrap all sharp edges completely in masking tape before student assembly.',
       'Never point the top viewing window toward the sun or bright spotlights while looking through the eyepiece.',
-      'Ask an adult to help cut viewing windows and triangular wedges in thick corrugated cardboard.',
+      'An adult must cut the viewing windows and triangular wedges in thick corrugated cardboard.',
     ],
     imageReferences: [
       {
@@ -1057,7 +1057,7 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
     safetyInstructions: [
       'Use strictly needle-free plastic syringes intended for oral/craft measurement and secure tubing collars firmly.',
       'Press plungers slowly and smoothly—never pull plungers out under load or force a stalled/blocked plunger, which can pop tubing loose and spray water.',
-      'Ask an adult to pierce and trim craft sticks and cut wooden skewer ends cleanly, and wipe up any spilled water promptly.',
+      'An adult must perform all piercing and trimming of craft sticks and cut or trim wooden skewer ends cleanly; wipe up any spilled water promptly.',
     ],
     imageReferences: [
       {
@@ -1172,7 +1172,7 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
     safetyInstructions: [
       'Use strictly two ordinary, non-rechargeable 1.5V alkaline AA cells (3V nominal) matching the battery holder’s (+) and (−) polarity markings—do not substitute 3.7V rechargeable lithium-ion 14500 cells, other rechargeable lithium-ion cells, higher-voltage battery packs, or AC wall power (this restriction is a design safety requirement, not a claim of physical bench testing).',
       'Always remove the batteries from the holder before assembling, stripping, connecting, inspecting, correcting, or changing wires—do not treat switching SW1 or SW2 OFF as a substitute for removing batteries, and never allow exposed wire ends or terminals to touch each other accidentally.',
-      'Have an adult inspect the complete circuit, polarity, and electrical-grade insulating tape before reinserting batteries; ask an adult for help when using wire strippers or a screwdriver, and handle small glass bulbs gently (avoid touching warm bulbs immediately after operation).',
+      'Have an adult inspect the complete circuit, polarity, and electrical-grade insulating tape before reinserting batteries; an adult must perform wire stripping and any screwdriver operations requiring tool handling, and handle small glass bulbs gently (avoid touching warm bulbs immediately after operation).',
     ],
     imageReferences: [
       {
@@ -1286,7 +1286,7 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
     safetyInstructions: [
       'Rest the horizontal pickup coil tube flat on a folded towel or desk mat so the tube cannot roll and any slipped magnet lands softly without chipping.',
       'Keep springy freshly cut 26 SWG enameled copper wire tips away from eyes and face, coil unused wire neatly on the spool, and bend or tape sharp cut ends.',
-      'Ask an adult for help when cutting wire or lightly sanding enamel off copper wire ends and the Turn 100 tap loop, and keep magnets away from mechanical watches, bank/ID cards, and young children.',
+      'An adult must perform all wire cutting and light sanding/removal of enamel insulation from copper wire ends and the Turn 100 tap loop; keep magnets away from mechanical watches, bank/ID cards, and young children.',
     ],
     imageReferences: [
       {
@@ -1305,7 +1305,7 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
     shortDescription:
       'Capillary separation of water-soluble sketch-pen ink mixtures on filter paper strips to measure component Rf values.',
     detailedDescription:
-      'Using completely water-safe washable sketch-pen inks and clean water as the mobile phase, students separate dark composite inks (black, dark green, brown, and purple) into their constituent colored dyes via ascending paper chromatography. Students mark the solvent front, measure dye travel distances, and calculate each pigment’s Retention Factor (Rf).',
+      'Using completely water-safe washable sketch-pen inks and clean water as the mobile phase, students separate dark composite inks—black, dark green, and brown for the three required trials, plus purple as an optional fourth trial using spare strips—into their constituent colored dyes via ascending paper chromatography. Students mark the solvent front, measure dye travel distances, and calculate each pigment’s Retention Factor (Rf).',
     classes: [9, 10, 11],
     classLabel: 'Classes 9–11',
     subject: 'Chemistry',
@@ -1316,7 +1316,7 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
       currency: 'INR',
       minInr: 110,
       maxInr: 170,
-      note: 'Estimated stationery and lab filter paper pricing in INR; safe household water replaces flammable solvents.',
+      note: 'Estimated stationery and lab filter paper pricing in INR; safe household water replaces flammable solvents. Ordinary household scissors (if cutting coffee filter paper into strips) use reused home or classroom tools at ₹0 added cost.',
     },
     materials: [
       {
@@ -1326,13 +1326,13 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
         estimatedPriceInr: 40,
       },
       {
-        name: 'Water-soluble sketch pens (black, green, brown, purple)',
+        name: 'Water-soluble sketch pens (black, green, and brown for the 3 required trials; purple optional for a 4th trial using spare strips)',
         quantity: 1,
         unit: 'set',
         estimatedPriceInr: 45,
       },
       {
-        name: 'Tall clear glass jars or plastic cups',
+        name: 'Tall clear glass jars or plastic cups (one per trial: 3 for the required trials, plus a 4th container if running the optional purple trial)',
         quantity: 3,
         unit: 'pieces',
         estimatedPriceInr: 30,
@@ -1342,6 +1342,13 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
         quantity: 1,
         unit: 'set',
         estimatedPriceInr: 20,
+      },
+      {
+        name: 'Ordinary household scissors (reused; if cutting coffee filter paper into 2 × 14 cm strips)',
+        quantity: 1,
+        unit: 'pair',
+        estimatedPriceInr: 0,
+        alternativeMaterial: 'Reused household or classroom scissors at zero added cost (omit if using pre-cut strips)',
       },
     ],
     instructions: [
@@ -1378,7 +1385,7 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
       },
     ],
     educationalExplanation:
-      'Paper chromatography separates dissolved mixtures based on differential partitioning between a stationary phase (water trapped in cellulose paper fibers) and a mobile phase (water climbing by capillary action). Water-soluble dyes that dissolve strongly in the moving water travel rapidly near the solvent front (higher Rf near 0.8–0.9), while dyes that adsorb more strongly to the cellulose fibers lag behind (lower Rf). Under constant paper and solvent conditions, each pure dye exhibits a reproducible Rf ratio between 0 and 1.',
+      'Paper chromatography separates dissolved mixtures based on differential partitioning between a stationary phase (water trapped in cellulose paper fibers) and a mobile phase (water climbing by capillary action). Water-soluble dyes that dissolve strongly in the moving water travel rapidly near the solvent front (higher Rf near 0.8–0.9), while dyes that adsorb more strongly to the cellulose fibers lag behind (lower Rf). Meaningful Rf comparisons require controlled conditions—using the same paper type, solvent, temperature, and chamber conditions—under which each pure dye exhibits a reproducible Rf ratio between 0 and 1 (inclusive).',
     learningObjectives: [
       'Distinguish composite dye mixtures from pure single-pigment inks experimentally.',
       'Calculate and compare Retention Factor (Rf) values accurately using millimeter measurements.',
@@ -1387,7 +1394,7 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
     safetyInstructions: [
       'Use only washable water-based sketch pens and clean water—avoid permanent alcohol markers or volatile organic solvents.',
       'Wash hands after handling ink strips and never taste ink or experiment water.',
-      'Keep glass jars centered on a stable, spill-safe table.',
+      'Keep glass jars or plastic cups centered on a stable, spill-safe table; if using glass containers, an adult must handle, place, and remove them to prevent breakage.',
     ],
     imageReferences: [
       {
@@ -1794,7 +1801,7 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
         estimatedPriceInr: 20,
       },
       {
-        name: 'PVA glue stick (for base and border trays)',
+        name: 'Liquid PVA craft glue or double-sided mounting tape (for rigid board and border trays; actual compatibility and bond strength on the selected EVA/foam materials are unverified and require physical testing before final assembly)',
         quantity: 1,
         unit: 'piece',
         estimatedPriceInr: 15,
@@ -1818,7 +1825,7 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
         title: 'Cut 25 matching 3 × 3 cm unit square tiles',
         instruction:
           'Cut exactly 16 blue unit squares (3.0 × 3.0 cm) for side a and 9 green unit squares (3.0 × 3.0 cm) for side b cleanly using a ruler and scissors.',
-        tip: 'Trim tiles 0.5 mm shy of 3.0 cm (2.95 cm) so 25 tiles seat smoothly inside the 15 × 15 cm hypotenuse tray without buckling.',
+        tip: 'Trim all 25 removable tiles (16 blue from the 4×4 leg square and 9 green from the 3×3 leg square, transferred together into the 5×5 hypotenuse tray) to 2.95 cm per side—0.5 mm shy of 3.0 cm. Inside exact inner tray dimensions, total row/column clearance is 1.5 mm on the 3×3 tray (9.0 − 8.85 = 0.15 cm), 2.0 mm on the 4×4 tray (12.0 − 11.80 = 0.20 cm), and 2.5 mm on the 5×5 tray (15.0 − 14.75 = 0.25 cm).',
       },
       {
         stepNumber: 4,
@@ -1841,7 +1848,7 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
       'Apply precision measurement and tolerance fitting when fabricating geometric tiles.',
     ],
     safetyInstructions: [
-      'Use blunt-tip craft scissors or ask an adult for assistance if trimming foam board with a craft cutter.',
+      'Use blunt-tip craft scissors for cutting suitable paper or thin EVA foam sheets; an adult must perform all craft-cutter blade cuts on rigid foam board.',
       'Keep small foam squares away from very young children.',
     ],
     imageReferences: [
@@ -2193,7 +2200,7 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
     safetyInstructions: [
       'Use strictly two ordinary non-rechargeable 1.5V alkaline (AA-size) batteries totaling 3V—never use 3.7V lithium-ion (14500) rechargeable batteries, higher-voltage supplies, or an exposed household AC bulb or mains power.',
       'Never apply hot glue directly onto the Styrofoam globe (hot glue melts foam and releases fumes); use PVA craft glue or masking/double-sided tape instead.',
-      'Ask an adult for help when pushing the pointed wooden skewer through the foam poles, piercing cardboard wiring holes, stripping/connecting wires, or checking polarity, splice insulation, and LED/resistor calculations, and avoid staring directly into the lit LED at close range.',
+      'An adult must insert the pointed wooden skewer through the foam poles, pierce the cardboard wiring holes, strip wire ends, and perform the final inspection of all electrical connections, polarity, splice insulation, and any bare-LED resistor calculations before batteries are inserted; avoid staring directly into the lit LED at close range.',
     ],
     imageReferences: [
       {

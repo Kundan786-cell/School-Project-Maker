@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
@@ -2892,5 +2893,204 @@ test('Task 2F.4.4J/L independent geometry checks resolve all six P2 mechanical d
   }
 });
 
+test('Task 2F.5.3-W1B-A: P7, P9 and P10 enforce direct adult-control safety wording while leaving P8 and step bodies unchanged', () => {
+  const byId = new Map(SAMPLE_HOMEPAGE_PROJECTS.map((p) => [p.id, p]));
+  const sha = (value: unknown) =>
+    createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
+  const p7 = byId.get('periscope-reflection-model');
+  const p8 = byId.get('solar-oven-box-cooker');
+  const p9 = byId.get('hydraulic-syringe-lift');
+  const p10 = byId.get('ohms-law-series-parallel-board');
+  assert.ok(p7 && p8 && p9 && p10);
+
+  // P7: adult-performed cutting and adult handling of glass mirror pieces & sharp edges
+  const p7Safety = p7.safetyInstructions.join(' | ');
+  assert.match(p7Safety, /an adult must cut the viewing windows and triangular wedges in thick corrugated cardboard/i);
+  assert.match(p7Safety, /an adult must handle the glass pieces and sharp edges/i);
+  assert.match(p7Safety, /wrap all sharp edges completely in masking tape before student assembly/i);
+  assert.doesNotMatch(p7Safety, /ask an adult to help cut/i);
+
+  // P9: adult-performed piercing/trimming and skewer cutting; spilled-water warning preserved
+  const p9Safety = p9.safetyInstructions.join(' | ');
+  assert.match(p9Safety, /an adult must perform all piercing and trimming of craft sticks/i);
+  assert.match(p9Safety, /cut or trim wooden skewer ends cleanly/i);
+  assert.match(p9Safety, /wipe up any spilled water promptly/i);
+  assert.doesNotMatch(p9Safety, /ask an adult to pierce and trim/i);
+
+  // P10: adult-performed wire stripping & screwdriver tool handling; inspection & electrical warnings preserved
+  const p10Safety = p10.safetyInstructions.join(' | ');
+  assert.match(p10Safety, /an adult must perform wire stripping and any screwdriver operations requiring tool handling/i);
+  assert.match(p10Safety, /have an adult inspect the complete circuit, polarity, and electrical-grade insulating tape before reinserting batteries/i);
+  assert.match(p10Safety, /3\.7V rechargeable lithium-ion 14500 cells/i);
+  assert.match(p10Safety, /always remove the batteries from the holder/i);
+  assert.doesNotMatch(p10Safety, /ask an adult for help when using wire strippers or a screwdriver/i);
+
+  // P8 wording remains completely unchanged (full project and safetyInstructions SHA-256 lock)
+  assert.equal(
+    sha(p8.safetyInstructions),
+    'c07d5b1d3b5c8632e797b16313257cc59b9176a8fb42e19ec1e634e0fb00cfcc',
+  );
+  assert.equal(
+    sha(p8),
+    '9635437533645d33c334aa4fbdacb8a72787ddb5d1e8a56c4ff29ab1ef905f6f',
+  );
+
+  // All relevant instructions[] step bodies across P7-P10 and the entire 20-project catalogue remain unchanged
+  assert.equal(
+    sha(p7.instructions),
+    '874ef89724001d1518093a10b3bcd690be8c7e02dc028f4474fbfb478284cccd',
+  );
+  assert.equal(
+    sha(p8.instructions),
+    '0e49456f82c5fa337d3f25e1c5dc80b89a8dd61e134a1895b549779d79cc455e',
+  );
+  assert.equal(
+    sha(p9.instructions),
+    '372f94e4eb9e6e955a0dc9b9fddf9dee3b3792d528c9a65eb3822e6c888a05d3',
+  );
+  assert.equal(
+    sha(p10.instructions),
+    '9fa217ce7d3a8cca5f7aaa7eb3bed25f39a2706ad431f2d76db2d58291ccf83d',
+  );
+  assert.equal(
+    sha(SAMPLE_HOMEPAGE_PROJECTS.map((p) => ({ id: p.id, instructions: p.instructions }))),
+    '99d2c03f80ba5e5e3b6673f50693a75ec3dec129cddfc2b6e77ccea1e90d3679',
+  );
+});
+
+test('Task 2F.5.3-W2A-IMPLEMENT: P5, P6, P16, and P19 enforce owner-authorized safety, content, and 25-tile transfer updates', () => {
+  const byId = new Map(SAMPLE_HOMEPAGE_PROJECTS.map((p) => [p.id, p]));
+  const sha = (value: unknown) =>
+    createHash('sha256').update(JSON.stringify(value)).digest('hex');
+
+  const p5 = byId.get('trigonometry-height-clinometer');
+  const p6 = byId.get('rainwater-watershed-chart');
+  const p16 = byId.get('pythagoras-area-proof-board');
+  const p19 = byId.get('solar-day-night-seasons-globe');
+  assert.ok(p5 && p6 && p16 && p19);
+
+  // P5: explicit adult-performed pin/awl piercing in safetyInstructions[2]; Step 3 & no-sun warning preserved
+  assert.equal(
+    p5.safetyInstructions[2],
+    'An adult must pierce the cardboard pivot hole using a pin or awl before student assembly.',
+  );
+  assert.ok(p5.safetyInstructions.some((s) => /never point the sighting straw toward the sun/i.test(s)));
+  assert.equal(
+    sha(p5.instructions),
+    '809261cfaf5ad6690ea9f111adfc28212dbb28e10794df17519e3294526fc6fa',
+  );
+
+  // P6: low-odor water-based markers (no waterproof), top-down filter order, runoff formula & loss factors
+  const p6Text = JSON.stringify(p6).toLowerCase();
+  assert.equal(p6Text.includes('waterproof'), false);
+  assert.match(p6.materials[1]?.name ?? '', /low-odor water-based markers/i);
+  assert.match(p6.instructions[2]?.instruction ?? '', /coarse sand at the top, gravel in the middle, and boulders at the bottom/i);
+  const p6Step4 = p6.instructions[3]?.instruction ?? '';
+  assert.match(p6Step4, /Potential Harvested Water \(litres\) = Roof Area \(m²\) × Annual Rainfall \(mm\) × Runoff Coefficient/);
+  assert.match(p6Step4, /1 m² × 1 mm rainfall = 1 litre/i);
+  assert.match(p6Step4, /site-specific/i);
+  assert.match(p6Step4, /not a single universal number/i);
+  assert.match(p6Step4, /evaporation, splash, absorption, and first-flush diversion/i);
+  assert.match(p6.instructions[4]?.instruction ?? '', /low-odor water-based markers/i);
+  assert.match(p6.instructions[4]?.instruction ?? '', /1\.5 meters away/i);
+  assert.equal(p6.materials.reduce((s, m) => s + m.estimatedPriceInr, 0), 150);
+
+  // P16: Option A adhesive with unverified bond disclaimer, adult craft-cutter safety, 25-tile transfer tip (no 50-tile)
+  const p16Adhesive = p16.materials[3]?.name ?? '';
+  assert.match(p16Adhesive, /Liquid PVA craft glue or double-sided mounting tape/i);
+  assert.match(p16Adhesive, /unverified and require physical testing/i);
+  assert.equal(p16.materials[3]?.estimatedPriceInr, 15);
+  assert.equal(p16.materials.reduce((s, m) => s + m.estimatedPriceInr, 0), 135);
+  assert.match(p16.safetyInstructions[0] ?? '', /an adult must perform all craft-cutter blade cuts on rigid foam board/i);
+  assert.match(p16.safetyInstructions[0] ?? '', /blunt-tip craft scissors/i);
+  const p16Tip = p16.instructions[2]?.tip ?? '';
+  assert.match(p16Tip, /25 removable tiles/i);
+  assert.match(p16Tip, /16 blue/i);
+  assert.match(p16Tip, /9 green/i);
+  assert.match(p16Tip, /2\.95 cm per side/i);
+  assert.match(p16Tip, /1\.5 mm on the 3×3 tray \(9\.0 − 8\.85 = 0\.15 cm\)/);
+  assert.match(p16Tip, /2\.0 mm on the 4×4 tray \(12\.0 − 11\.80 = 0\.20 cm\)/);
+  assert.match(p16Tip, /2\.5 mm on the 5×5 tray \(15\.0 − 14\.75 = 0\.25 cm\)/);
+  assert.equal(/50\s+tiles/i.test(JSON.stringify(p16)), false);
+
+  // P19: explicit adult-performed safetyInstructions[2]; Steps 2 & 3 unchanged
+  assert.match(
+    p19.safetyInstructions[2] ?? '',
+    /An adult must insert the pointed wooden skewer.*pierce the cardboard wiring holes.*strip wire ends.*final inspection/i,
+  );
+  assert.match(p19.safetyInstructions[2] ?? '', /avoid staring directly into the lit LED/i);
+  assert.equal(
+    sha(p19.instructions),
+    '85b344d5627754ca33450ede992a7e5a1fe3f6a2f93d32aa2b96b56b0dfeeeda',
+  );
+  assert.equal(p19.materials.reduce((s, m) => s + m.estimatedPriceInr, 0), 240);
+});
+
+test('Task 2F.5.3-W2B-IMPLEMENT: P11 adult-control safety and P12 optional purple trial, scissors, jar/cup alignment, and controlled Rf hold', () => {
+  const byId = new Map(SAMPLE_HOMEPAGE_PROJECTS.map((p) => [p.id, p]));
+  const sha = (value: unknown) =>
+    createHash('sha256').update(JSON.stringify(value)).digest('hex');
+
+  const p11 = byId.get('faraday-lenz-induction-coil');
+  const p12 = byId.get('paper-chromatography-pigments');
+  assert.ok(p11 && p12);
+
+  // P11: adult-performed wire cutting and enamel sanding/removal; retains watches/cards/children warning
+  assert.match(
+    p11.safetyInstructions[2] ?? '',
+    /An adult must perform all wire cutting and light sanding\/removal of enamel insulation from copper wire ends and the Turn 100 tap loop/i,
+  );
+  assert.match(
+    p11.safetyInstructions[2] ?? '',
+    /keep magnets away from mechanical watches, bank\/ID cards, and young children/i,
+  );
+  assert.equal(p11.materials.reduce((s, m) => s + m.estimatedPriceInr, 0), 300);
+
+  // P12: black/green/brown required, purple optional 4th trial using spare strips
+  assert.match(
+    p12.detailedDescription,
+    /black, dark green, and brown for the three required trials, plus purple as an optional fourth trial using spare strips/i,
+  );
+  assert.match(
+    p12.materials[1]?.name ?? '',
+    /black, green, and brown for the 3 required trials; purple optional for a 4th trial using spare strips/i,
+  );
+  // P12: glass jars or plastic cups aligned across materials and safety; adult handling for glass containers
+  assert.match(
+    p12.materials[2]?.name ?? '',
+    /Tall clear glass jars or plastic cups \(one per trial: 3 for the required trials, plus a 4th container if running the optional purple trial\)/i,
+  );
+  assert.match(
+    p12.safetyInstructions[2] ?? '',
+    /glass jars or plastic cups.*if using glass containers, an adult must handle, place, and remove them to prevent breakage/i,
+  );
+  // P12: ordinary household scissors added as reused ₹0 item; subtotal stays ₹135
+  const scissors = p12.materials[4];
+  assert.ok(scissors);
+  assert.match(scissors.name, /Ordinary household scissors \(reused;/i);
+  assert.equal(scissors.estimatedPriceInr, 0);
+  assert.match(p12.estimatedBudget.note ?? '', /Ordinary household scissors.*₹0 added cost/i);
+  assert.equal(p12.materials.reduce((s, m) => s + m.estimatedPriceInr, 0), 135);
+  // P12: controlled-condition Rf explanation and [0, 1] range
+  assert.match(
+    p12.educationalExplanation,
+    /same paper type, solvent, temperature, and chamber conditions/i,
+  );
+  assert.match(p12.educationalExplanation, /between 0 and 1 \(inclusive\)/i);
+
+  // Hard lock: P11, P12, and aggregate ALL-20 instructions[] remain byte-identical
+  assert.equal(
+    sha(p11.instructions),
+    'ecda7e02921ad6df3cd9d55e8e8526c6cde8f49722726ae849d1c509d1b9a1d5',
+  );
+  assert.equal(
+    sha(p12.instructions),
+    '3857058bb6ef6450bbc5f11478114780e678487d6e3c88234c49aeba7db8f84e',
+  );
+  assert.equal(
+    sha(SAMPLE_HOMEPAGE_PROJECTS.map((p) => ({ id: p.id, instructions: p.instructions }))),
+    '99d2c03f80ba5e5e3b6673f50693a75ec3dec129cddfc2b6e77ccea1e90d3679',
+  );
+});
 
