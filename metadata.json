@@ -1,0 +1,6 @@
+{
+  "name": "School Project Maker",
+  "description": "A structured web application helping students in Classes 6–12 discover school projects with materials, step-by-step instructions, budgets, visual references, and educational explanations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
