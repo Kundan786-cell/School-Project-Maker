@@ -1,6 +1,10 @@
 import type { ExpandedDiagramKey } from '../../utils/projectDetail';
 import { HYDRAULIC_LIFT_DIAGRAM_COORDS } from '../../utils/hydraulicLiftMechanics';
 import {
+  SOLAR_OVEN_REFLECTION_GEOMETRY,
+  formatSvgCoord,
+} from '../../utils/solarOvenOptics';
+import {
   DNA_BASE_SPECS,
   DNA_HELIX_DIAGRAM_COORDS,
   DNA_HELIX_SPEC,
@@ -262,13 +266,36 @@ export function ExpandedProjectDiagram({
         </DiagramFrame>
       );
 
-    case 'solar-oven':
+    case 'solar-oven': {
+      const opt = SOLAR_OVEN_REFLECTION_GEOMETRY;
+      const backOffsetX = -3 * opt.mirrorUnitNormal.x;
+      const backOffsetY = -3 * opt.mirrorUnitNormal.y;
+      const pocketDist = 48;
+      const pocketX = opt.mirrorStart.x + pocketDist * opt.mirrorUnitTangent.x + backOffsetX;
+      const pocketY = opt.mirrorStart.y + pocketDist * opt.mirrorUnitTangent.y + backOffsetY;
+      const angleLabel = `${Math.round(opt.thetaIncidentDeg)}°`;
+      const normalMidX = opt.bouncePoint.x + 15 * opt.mirrorUnitNormal.x;
+      const normalMidY = opt.bouncePoint.y + 15 * opt.mirrorUnitNormal.y;
       return (
         <DiagramFrame
           ariaLabel={ariaLabel}
           title="Greenhouse Box Solar Thermal Model"
           subtitle="Upper Rear-Wall Bracket · 1 Cup (100 ml) · External LCD"
         >
+          <defs>
+            <marker
+              id="solar-ray-arrow"
+              viewBox="0 0 8 8"
+              refX="6"
+              refY="4"
+              markerWidth="4.5"
+              markerHeight="4.5"
+              orient="auto"
+            >
+              <path d="M 0 1 L 7 4 L 0 7 z" fill="#d97706" />
+            </marker>
+          </defs>
+
           {/* Outer insulated cardboard box (~36 × 32 × 22–25 cm) & newspaper insulation layer */}
           <rect x="122" y="152" width="184" height="96" rx="4" fill="#e2e8f0" stroke="#64748b" strokeWidth="1.5" />
           {/* Inner dark chamber + matte black absorber floor */}
@@ -285,10 +312,36 @@ export function ExpandedProjectDiagram({
             Clear Glazing
           </text>
 
-          {/* Hinged foil reflector flap with rear cardboard pocket & upper rear-wall anchor bracket */}
-          <line x1="122" y1="152" x2="86" y2="82" stroke="#475569" strokeWidth="6" strokeLinecap="round" />
-          <line x1="124" y1="150" x2="89" y2="83" stroke="#e2e8f0" strokeWidth="3" strokeLinecap="round" />
-          <rect x="90" y="102" width="10" height="7" rx="1" fill="#f59e0b" stroke="#92400e" strokeWidth="1" />
+          {/* Hinged foil reflector flap aligned strictly to optical mirror plane (15° left of vertical) */}
+          <line
+            x1={formatSvgCoord(opt.mirrorStart.x + backOffsetX)}
+            y1={formatSvgCoord(opt.mirrorStart.y + backOffsetY)}
+            x2={formatSvgCoord(opt.mirrorEnd.x + backOffsetX)}
+            y2={formatSvgCoord(opt.mirrorEnd.y + backOffsetY)}
+            stroke="#475569"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+          <line
+            data-optical-mirror="reflector-face"
+            x1={formatSvgCoord(opt.mirrorStart.x)}
+            y1={formatSvgCoord(opt.mirrorStart.y)}
+            x2={formatSvgCoord(opt.mirrorEnd.x)}
+            y2={formatSvgCoord(opt.mirrorEnd.y)}
+            stroke="#e2e8f0"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+          />
+          <rect
+            x={formatSvgCoord(pocketX - 5)}
+            y={formatSvgCoord(pocketY - 3.5)}
+            width="10"
+            height="7"
+            rx="1"
+            fill="#f59e0b"
+            stroke="#92400e"
+            strokeWidth="1"
+          />
           <rect
             x="111"
             y="164"
@@ -302,18 +355,26 @@ export function ExpandedProjectDiagram({
           />
           {/* Stable prop stick bracing flap rear pocket to upper outer rear-wall bracket */}
           <g aria-label="Reflector prop stick" data-prop="reflector-prop">
-            <line x1="115" y1="168" x2="96" y2="108" stroke="#92400e" strokeWidth="3" strokeLinecap="round" />
+            <line
+              x1="115"
+              y1="168"
+              x2={formatSvgCoord(pocketX)}
+              y2={formatSvgCoord(pocketY)}
+              stroke="#92400e"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
           </g>
-          <text x="78" y="88" textAnchor="end" fontSize="8.3" fontWeight="600" fill="#0f172a" fontFamily="DM Sans, sans-serif">
+          <text x="90" y="88" textAnchor="end" fontSize="8.3" fontWeight="600" fill="#0f172a" fontFamily="DM Sans, sans-serif">
             Hinged Foil
           </text>
-          <text x="78" y="98" textAnchor="end" fontSize="8.3" fontWeight="600" fill="#0f172a" fontFamily="DM Sans, sans-serif">
+          <text x="90" y="98" textAnchor="end" fontSize="8.3" fontWeight="600" fill="#0f172a" fontFamily="DM Sans, sans-serif">
             Reflector
           </text>
-          <text x="84" y="114" textAnchor="end" fontSize="7.4" fill="#475569" fontFamily="DM Sans, sans-serif">
+          <text x="94" y="114" textAnchor="end" fontSize="7.4" fill="#475569" fontFamily="DM Sans, sans-serif">
             Rear Pocket
           </text>
-          <text x="94" y="140" textAnchor="end" fontSize="8.2" fontWeight="600" fill="#92400e" fontFamily="DM Sans, sans-serif">
+          <text x="101" y="140" textAnchor="end" fontSize="8.2" fontWeight="600" fill="#92400e" fontFamily="DM Sans, sans-serif">
             Prop Stick
           </text>
           <text x="103" y="168" textAnchor="end" fontSize="7.5" fontWeight="600" fill="#92400e" fontFamily="DM Sans, sans-serif">
@@ -323,15 +384,112 @@ export function ExpandedProjectDiagram({
             Bracket (Rear Adj.)
           </text>
 
-          {/* Reflected & direct sun rays directed cleanly onto the matte-black absorber without crossing labels */}
-          <polyline
-            points="174,78 103,115 184,224"
-            fill="none"
+          {/* Outward surface normal at bounce point */}
+          <line
+            data-optical-normal="surface-normal"
+            x1={formatSvgCoord(opt.bouncePoint.x)}
+            y1={formatSvgCoord(opt.bouncePoint.y)}
+            x2={formatSvgCoord(opt.normalTip.x)}
+            y2={formatSvgCoord(opt.normalTip.y)}
+            stroke="#64748b"
+            strokeWidth="1.2"
+            strokeDasharray="3 2"
+          />
+          <text
+            x={formatSvgCoord(opt.normalTip.x + 3)}
+            y={formatSvgCoord(opt.normalTip.y + 3)}
+            fontSize="7"
+            fontWeight="600"
+            fill="#475569"
+            fontFamily="IBM Plex Mono, monospace"
+          >
+            n (Normal)
+          </text>
+
+          {/* Parallel incoming solar rays & law-of-reflection bounce (θi = θr = 75° to normal) */}
+          <line
+            data-optical-ray="incident"
+            x1={formatSvgCoord(opt.incidentStart.x)}
+            y1={formatSvgCoord(opt.incidentStart.y)}
+            x2={formatSvgCoord(opt.bouncePoint.x)}
+            y2={formatSvgCoord(opt.bouncePoint.y)}
+            stroke="#d97706"
+            strokeWidth="2.1"
+            strokeDasharray="5 3"
+            markerEnd="url(#solar-ray-arrow)"
+          />
+          <line
+            data-optical-ray="reflected"
+            x1={formatSvgCoord(opt.bouncePoint.x)}
+            y1={formatSvgCoord(opt.bouncePoint.y)}
+            x2={formatSvgCoord(opt.absorberPoint.x)}
+            y2={formatSvgCoord(opt.absorberPoint.y)}
             stroke="#f59e0b"
             strokeWidth="2.1"
             strokeDasharray="5 3"
+            markerEnd="url(#solar-ray-arrow)"
           />
-          <line x1="273" y1="78" x2="273" y2="226" stroke="#f59e0b" strokeWidth="2.1" strokeDasharray="5 3" />
+          <circle
+            cx={formatSvgCoord(opt.bouncePoint.x)}
+            cy={formatSvgCoord(opt.bouncePoint.y)}
+            r="2.2"
+            fill="#b45309"
+          />
+          {/* Angle-to-normal annotations */}
+          <text
+            x={formatSvgCoord(normalMidX - 1)}
+            y={formatSvgCoord(normalMidY - 8)}
+            fontSize="6.7"
+            fontWeight="600"
+            fill="#b45309"
+            fontFamily="IBM Plex Mono, monospace"
+          >
+            θi={angleLabel}
+          </text>
+          <text
+            x={formatSvgCoord(normalMidX + 4)}
+            y={formatSvgCoord(normalMidY + 12)}
+            fontSize="6.7"
+            fontWeight="600"
+            fill="#b45309"
+            fontFamily="IBM Plex Mono, monospace"
+          >
+            θr={angleLabel}
+          </text>
+          {/* Parallel direct solar ray */}
+          <line
+            data-optical-ray="direct"
+            x1={formatSvgCoord(opt.directStart.x)}
+            y1={formatSvgCoord(opt.directStart.y)}
+            x2={formatSvgCoord(opt.directAbsorberPoint.x)}
+            y2={formatSvgCoord(opt.directAbsorberPoint.y)}
+            stroke="#d97706"
+            strokeWidth="2.1"
+            strokeDasharray="5 3"
+            markerEnd="url(#solar-ray-arrow)"
+          />
+          <text
+            x={formatSvgCoord(opt.directStart.x + 6)}
+            y="96"
+            textAnchor="start"
+            fontSize="7"
+            fontWeight="600"
+            fill="#b45309"
+            fontFamily="DM Sans, sans-serif"
+          >
+            Parallel
+          </text>
+          <text
+            x={formatSvgCoord(opt.directStart.x + 6)}
+            y="105"
+            textAnchor="start"
+            fontSize="7"
+            fontWeight="600"
+            fill="#b45309"
+            fontFamily="DM Sans, sans-serif"
+          >
+            Sun Rays (∥)
+          </text>
 
           {/* Single covered 150 ml test cup with 100 ml water */}
           <g aria-label="Single covered 150 ml test cup with 100 ml water" data-test-cups="1">
@@ -397,11 +555,16 @@ export function ExpandedProjectDiagram({
           </text>
         </DiagramFrame>
       );
+    }
 
     case 'hydraulic-lift': {
       const {
         masterSyringe,
         slaveSyringe,
+        shimPad,
+        flange,
+        flangeStop,
+        saddleStraps,
         pushCollar,
         bottomGuideSlot,
         topGuideSlot,
@@ -458,14 +621,21 @@ export function ExpandedProjectDiagram({
             stroke="#475569"
             strokeWidth="0.9"
           />
+          {/* Outboard Z-plane left guide spacer (drawn dashed — sits beside center plunger path) */}
           <rect
+            data-guide-spacer="bottom-left"
             x={bottomGuideSlot.leftSpacerX}
             y={bottomGuideSlot.slotTopY}
             width={bottomGuideSlot.spacerWidth}
             height={bottomGuideSlot.slotHeight}
             fill="#64748b"
+            fillOpacity="0.6"
+            stroke="#334155"
+            strokeWidth="0.7"
+            strokeDasharray="2 1"
           />
           <rect
+            data-guide-spacer="bottom-right"
             x={bottomGuideSlot.rightSpacerX}
             y={bottomGuideSlot.slotTopY}
             width={bottomGuideSlot.spacerWidth}
@@ -536,13 +706,25 @@ export function ExpandedProjectDiagram({
           <rect x={masterSyringe.nozzleX - 5} y={masterSyringe.nozzleY} width="10" height="5" rx="1" fill="#0f172a" />
           <rect x={slaveSyringe.barrelX - 5} y={slaveSyringe.axisY - 5} width="5" height="10" rx="1" fill="#0f172a" />
 
+          {/* Cardboard centering shim pad seated flush on base.y (232) */}
+          <rect
+            data-component="shim-pad"
+            x={shimPad.x}
+            y={shimPad.y}
+            width={shimPad.width}
+            height={shimPad.height}
+            fill="#cbd5e1"
+            stroke="#64748b"
+            strokeWidth="0.6"
+          />
           {/* Horizontal 20 ml slave actuator strictly collinear at axisY = 220 */}
           <rect
+            data-component="slave-barrel"
             x={slaveSyringe.barrelX}
             y={slaveSyringe.axisY - slaveSyringe.barrelHeight / 2}
             width={slaveSyringe.barrelWidth}
             height={slaveSyringe.barrelHeight}
-            rx="3"
+            rx="2.5"
             fill="#e0f2fe"
             stroke="#0284c7"
             strokeWidth="1.5"
@@ -563,31 +745,76 @@ export function ExpandedProjectDiagram({
             stroke="#0f766e"
             strokeWidth="4"
           />
-          {/* Syringe finger flange + U-slotted flange thrust stop blocking leftward slip */}
+          {/* Syringe finger flange seated flush on base.y (232), protruding above barrel */}
           <rect
-            x={slaveSyringe.flangeX - 7}
-            y={slaveSyringe.axisY - 12}
-            width="6"
-            height="24"
+            data-component="finger-flange"
+            x={flange.x}
+            y={flange.y}
+            width={flange.width}
+            height={flange.height}
             rx="1"
             fill="#64748b"
             stroke="#334155"
             strokeWidth="0.9"
           />
-          <rect
-            x={slaveSyringe.flangeX - 1}
-            y={slaveSyringe.axisY - 16}
-            width="4"
-            height="32"
-            rx="1"
-            fill="#0284c7"
-          />
-          {/* Two base saddle straps securing 20 ml barrel */}
-          <rect x="154" y="205" width="5" height="32" rx="1" fill="#334155" />
-          <rect x="186" y="205" width="5" height="32" rx="1" fill="#334155" />
+          {/* U-slotted flange thrust stop bracing the LEFT (reaction) face of the finger flange, flush on base.y (232) */}
+          <g data-component="flange-stop" data-brace-side="left-reaction">
+            <rect
+              x={flangeStop.x}
+              y={flangeStop.y}
+              width={flangeStop.width}
+              height={flangeStop.upperEarHeight}
+              rx="0.8"
+              fill="#0284c7"
+              stroke="#0369a1"
+              strokeWidth="0.8"
+            />
+            <rect
+              x={flangeStop.x}
+              y={flangeStop.lowerFootY}
+              width={flangeStop.width}
+              height={flangeStop.lowerFootHeight}
+              fill="#0284c7"
+              stroke="#0369a1"
+              strokeWidth="0.7"
+            />
+            <line
+              x1={flangeStop.x + flangeStop.width - 0.8}
+              y1={flangeStop.y + flangeStop.upperEarHeight}
+              x2={flangeStop.x + flangeStop.width - 0.8}
+              y2={flangeStop.lowerFootY}
+              stroke="#0284c7"
+              strokeWidth="1.4"
+              strokeDasharray="2 1.5"
+            />
+          </g>
+          {/* Leftward barrel reaction arrow vs rightward piston force arrow */}
+          <line x1="176" y1="204" x2="152" y2="204" stroke="#b91c1c" strokeWidth="1.5" />
+          <polygon points="154,201 148,204 154,207" fill="#b91c1c" />
+          <text x="163" y="199" textAnchor="middle" fontSize="6.3" fontWeight="600" fill="#b91c1c" fontFamily="DM Sans, sans-serif">
+            Reaction ←
+          </text>
+          <line x1="214" y1="206" x2="236" y2="206" stroke="#0f766e" strokeWidth="1.5" />
+          <polygon points="234,203 240,206 234,209" fill="#0f766e" />
+          <text x="225" y="201" textAnchor="middle" fontSize="6.3" fontWeight="600" fill="#0f766e" fontFamily="DM Sans, sans-serif">
+            F₂ →
+          </text>
+          {/* Two base saddle straps securing 20 ml barrel, seated flush on base.y (232) */}
+          {saddleStraps.map((strap, idx) => (
+            <rect
+              key={`strap-${idx}`}
+              data-component="saddle-strap"
+              x={strap.x}
+              y={strap.y}
+              width={strap.width}
+              height={strap.height}
+              rx="1"
+              fill="#334155"
+            />
+          ))}
           <text
             x={slaveSyringe.barrelX + slaveSyringe.barrelWidth / 2 - 4}
-            y="196"
+            y="189"
             textAnchor="middle"
             fontSize="9"
             fontWeight="600"
@@ -597,8 +824,9 @@ export function ExpandedProjectDiagram({
             20 ml Slave
           </text>
 
-          {/* Rigid U-slotted push-collar coupling plunger thumb-pad to Bottom-Left axle */}
+          {/* Rigid U-slotted push-collar coupling plunger thumb-pad to Bottom-Left axle (zero overlap with leftSpacer) */}
           <rect
+            data-component="push-collar"
             x={pushCollar.x}
             y={pushCollar.y}
             width={pushCollar.width}
