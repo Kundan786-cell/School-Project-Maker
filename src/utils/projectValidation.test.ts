@@ -1333,7 +1333,7 @@ test('Task 2F.4.2D Galton complete clamp stack, ≥ 19 mm jaw / ≥ 15 mm throat
   assert.match(galtonInstructions, /has\s+not\s+been\s+physically\s+bench-validated/);
   assert.match(galtonInstructions, /without\s+unpeeling\s+the\s+taped\s+upper\s+ohp\s+cover/);
   assert.match(galtonSafety, /binder-clip-locked\s+bottom-edge\s+reset\s+gate/);
-  assert.match(galtonSafety, /adult\s+for\s+supervision\s+before\s+cutting/);
+  assert.match(galtonSafety, /an adult must perform all cutting of rigid foam board and corrugated cardboard strips/i);
 
   const galtonSubtotal = calculateMaterialsEstimatedTotal(galton.materials);
   assert.equal(galtonSubtotal.valid, true);
@@ -2953,10 +2953,10 @@ test('Task 2F.5.3-W1B-A: P7, P9 and P10 enforce direct adult-control safety word
     sha(p10.instructions),
     '9fa217ce7d3a8cca5f7aaa7eb3bed25f39a2706ad431f2d76db2d58291ccf83d',
   );
-  // Updated after authorized W2D-IMPLEMENT (P4 Step 1, P7 Steps 2-3, P9 Steps 3 & 5); pre-W2D (post-W2C-F1) was 042eda0d...
+  // Updated after authorized W2E-IMPLEMENTATION (P17 Steps 2-3); pre-W2E (post-W2D) was e2aa39d7...
   assert.equal(
     sha(SAMPLE_HOMEPAGE_PROJECTS.map((p) => ({ id: p.id, instructions: p.instructions }))),
-    'e2aa39d78e8659533e9b85d2703e55455e7a0a676c4d7c7dbe526abb71820969',
+    'ba8829afa33e39c9b2b40634e67f1a472ce37c10bb5766def25c774994e073b3',
   );
 });
 
@@ -3089,10 +3089,10 @@ test('Task 2F.5.3-W2B-IMPLEMENT: P11 adult-control safety and P12 optional purpl
     sha(p12.instructions),
     '3857058bb6ef6450bbc5f11478114780e678487d6e3c88234c49aeba7db8f84e',
   );
-  // Updated after authorized W2D-IMPLEMENT (P4 Step 1, P7 Steps 2-3, P9 Steps 3 & 5); pre-W2D (post-W2C-F1) was 042eda0d...
+  // Updated after authorized W2E-IMPLEMENTATION (P17 Steps 2-3); pre-W2E (post-W2D) was e2aa39d7...
   assert.equal(
     sha(SAMPLE_HOMEPAGE_PROJECTS.map((p) => ({ id: p.id, instructions: p.instructions }))),
-    'e2aa39d78e8659533e9b85d2703e55455e7a0a676c4d7c7dbe526abb71820969',
+    'ba8829afa33e39c9b2b40634e67f1a472ce37c10bb5766def25c774994e073b3',
   );
 });
 
@@ -3168,15 +3168,15 @@ test('Task 2F.5.3-W2C-IMPLEMENT: P3, P18, and P20 enforce owner-authorized safet
   assert.equal(sha(p20.instructions[0]), 'f4fdfdf2dc3ffad0e6bdf55afe6a9cd1be0f0c26fabc2115b0cd3ade8ce0168d');
   assert.equal(sha(p20.instructions[4]), 'ca6843551d1743b6d77f071668b6c8b02f8420d58c858cfb6845d73aadae5db8');
   const excluded = new Set(['natural-ph-indicator-lab', 'conic-sections-3d-cone', 'aqi-particulate-pollution-chart']);
-  // Updated after authorized W2D-IMPLEMENT (P4 Step 1, P7 Steps 2-3, P9 Steps 3 & 5); pre-W2D was 94ccc592...
+  // Updated after authorized W2E-IMPLEMENTATION (P17 Steps 2-3); pre-W2E was 0c1a59ac...
   assert.equal(
     sha(SAMPLE_HOMEPAGE_PROJECTS.filter((p) => !excluded.has(p.id)).map((p) => ({ id: p.id, instructions: p.instructions }))),
-    '0c1a59ac7c45a44b834845f58bab921ceb613e607f7fe1023384831e237877eb',
+    '4388234b40fd604cee5120223537e2ce09fbcf0797c9131525af102d3dea162e',
   );
-  // Recalculated post-W2D-IMPLEMENT ALL20 instructions[] aggregate hash (pre-W2D / post-W2C-F1: 042eda0d...)
+  // Recalculated post-W2E-IMPLEMENTATION ALL20 instructions[] aggregate hash (pre-W2E / post-W2D: e2aa39d7...)
   assert.equal(
     sha(SAMPLE_HOMEPAGE_PROJECTS.map((p) => ({ id: p.id, instructions: p.instructions }))),
-    'e2aa39d78e8659533e9b85d2703e55455e7a0a676c4d7c7dbe526abb71820969',
+    'ba8829afa33e39c9b2b40634e67f1a472ce37c10bb5766def25c774994e073b3',
   );
 });
 
@@ -3275,13 +3275,84 @@ test('Task 2F.5.4-W2D-IMPLEMENT: P1, P2, P4, P7, and P9 apply owner-authorized d
   assert.equal(sha(p10), '8b4427f3611b5b8eb43877c83f54f254353b565282c42a5b26646b8a6ab7c018');
   assert.equal(sha(p10.safetyInstructions), '169f67638f30425f4dc86a696b4a5aa08459b0cdea8719a7415087169281adf7');
   const w2dModified = new Set(['plant-cell-3d-cross-section', 'periscope-reflection-model', 'hydraulic-syringe-lift']);
+  // Updated after authorized W2E-IMPLEMENTATION (P17 Steps 2-3); pre-W2E was e374bc50...
   assert.equal(
     sha(SAMPLE_HOMEPAGE_PROJECTS.filter((p) => !w2dModified.has(p.id)).map((p) => ({ id: p.id, instructions: p.instructions }))),
-    'e374bc507334dfcc079696d33fa4df7902c805ed94f3da68280f5940a65ca4c8',
+    'd8e3bbf22146386716884896415f840549d378dd6af44267aee93803aac7f8f7',
   );
   assert.equal(
     sha(SAMPLE_HOMEPAGE_PROJECTS.map((p) => ({ id: p.id, instructions: p.instructions }))),
-    'e2aa39d78e8659533e9b85d2703e55455e7a0a676c4d7c7dbe526abb71820969',
+    'ba8829afa33e39c9b2b40634e67f1a472ce37c10bb5766def25c774994e073b3',
+  );
+});
+
+test('Task 2F.5.5-W2E-IMPLEMENTATION: P17 applies authorized safety, A4 butt joint, provisional 12 cm dividers, bin-width disclosures, and caption disclaimer while preserving budget and locks', () => {
+  const byId = new Map(SAMPLE_HOMEPAGE_PROJECTS.map((p) => [p.id, p]));
+  const sha = (value: unknown) =>
+    createHash('sha256').update(JSON.stringify(value)).digest('hex');
+
+  const p17 = byId.get('pascals-triangle-galton-board');
+  const p8 = byId.get('solar-oven-box-cooker');
+  const p10 = byId.get('ohms-law-series-parallel-board');
+  assert.ok(p17 && p8 && p10);
+
+  // Arithmetic sanity checks for disclosed geometry
+  assert.equal(Number((2 * 2.05 + 6 * 1.7 + 7 * 0.7).toFixed(2)), 19.2);
+  assert.equal(Number((19.2 + 2 * 0.7).toFixed(2)), 20.6);
+  assert.equal(Number(((24.0 - 19.2) / 2).toFixed(2)), 2.4);
+  assert.equal(Number((30.0 - 29.7).toFixed(2)), 0.3);
+  assert.equal(2 * 21.0, 42.0);
+
+  // Direct adult-performed cutting instruction & preserved safetyInstructions[0..1]
+  assert.match(p17.safetyInstructions[2] ?? '', /An adult must perform all cutting of rigid foam board and corrugated cardboard strips/i);
+  assert.doesNotMatch(p17.safetyInstructions[2] ?? '', /Ask an adult for supervision before cutting/i);
+  assert.equal(sha(p17.safetyInstructions.slice(0, 2)), '1b8878607c91dde4c4b60d91853cc1fdb7b67403546e44cffb08fe2890766e83');
+
+  // Step 2: provisional 12.0 cm divider height, 1.2 cm Row-7 clearance, 2.4 cm pitch, ~1.70 / ~2.05 cm clear widths + assumptions, no 72-bead claim
+  const step2 = p17.instructions[1]?.instruction ?? '';
+  assert.match(step2, /provisional 12\.0 cm divider height/i);
+  assert.match(step2, /1\.2 cm half-pitch clearance below Row-7 peg centers at y = 14\.4 cm/i);
+  assert.match(step2, /not physically validated/i);
+  assert.match(step2, /2\.4 cm center-to-center pitch/i);
+  assert.match(step2, /1\.70 cm for the 6 inner bins \(k = 1–6\)/i);
+  assert.match(step2, /2\.05 cm for the 2 outer bins \(k = 0, 7\)/i);
+  assert.match(step2, /Assuming centered 7 mm-thick interior dividers and outer side-rail inner faces positioned at ±9\.60 cm/i);
+  assert.doesNotMatch(JSON.stringify(p17), /\b72[\s-]?beads?\b/i);
+
+  // Step 3: ≥ 2.4 cm rail shoulder, unspecified funnel dimensions, 2× landscape A4 sheets, 0 cm butt joint at y = 21.0 cm, unvalidated seam
+  const step3 = p17.instructions[2]?.instruction ?? '';
+  assert.match(step3, /at least 2\.4 cm horizontal shoulder width/i);
+  assert.match(step3, /exact funnel height, top width, and wall angle are not fixed by this specification/i);
+  assert.match(step3, /29\.7 × 21\.0 cm each.*landscape orientation/i);
+  assert.match(step3, /3 mm narrower than the board width/i);
+  assert.match(step3, /y = 0–21\.0 cm/);
+  assert.match(step3, /y = 21\.0–42\.0 cm/);
+  assert.match(step3, /0 cm butt joint at y = 21\.0 cm/i);
+  assert.match(step3, /physical seam performance and bead transit across the seam remain unvalidated/i);
+
+  // Image caption disclaimer
+  const caption = p17.imageReferences[0]?.caption ?? '';
+  assert.match(caption, /Illustrative schematic/i);
+  assert.match(caption, /not to scale/i);
+  assert.match(caption, /not physically validated/i);
+
+  // Budget preserved at ₹255 (₹210–₹320)
+  assert.equal(p17.materials.reduce((s, m) => s + m.estimatedPriceInr, 0), 255);
+  assert.equal(p17.estimatedBudget.minInr, 210);
+  assert.equal(p17.estimatedBudget.maxInr, 320);
+
+  // Unchanged P17 steps, P8/P10 full locks, 19 other projects' instructions[], and ALL20 aggregate hash
+  assert.equal(sha(p17.instructions[0]), '2249656cf2163f7db421ef07e75e3a0855740226e8db6c447d826e57ff741b55');
+  assert.equal(sha(p17.instructions.slice(3)), '3f0732cefe308542a6abccdf0a08eb6590089b126c346f49e656ef2e91b22ddd');
+  assert.equal(sha(p8), '9635437533645d33c334aa4fbdacb8a72787ddb5d1e8a56c4ff29ab1ef905f6f');
+  assert.equal(sha(p10), '8b4427f3611b5b8eb43877c83f54f254353b565282c42a5b26646b8a6ab7c018');
+  assert.equal(
+    sha(SAMPLE_HOMEPAGE_PROJECTS.filter((p) => p.id !== 'pascals-triangle-galton-board').map((p) => ({ id: p.id, instructions: p.instructions }))),
+    'cf8b85da8a542150ed67671265d3cadfab072bccfcba4c0a33362744c3479b43',
+  );
+  assert.equal(
+    sha(SAMPLE_HOMEPAGE_PROJECTS.map((p) => ({ id: p.id, instructions: p.instructions }))),
+    'ba8829afa33e39c9b2b40634e67f1a472ce37c10bb5766def25c774994e073b3',
   );
 });
 
