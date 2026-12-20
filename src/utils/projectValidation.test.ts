@@ -2953,10 +2953,10 @@ test('Task 2F.5.3-W1B-A: P7, P9 and P10 enforce direct adult-control safety word
     sha(p10.instructions),
     '9fa217ce7d3a8cca5f7aaa7eb3bed25f39a2706ad431f2d76db2d58291ccf83d',
   );
-  // Updated after authorized W2E-IMPLEMENTATION (P17 Steps 2-3); pre-W2E (post-W2D) was e2aa39d7...
+  // Updated after authorized W2F-IMPLEMENTATION (P14 Steps 1–3, P15 Step 4); pre-W2F (post-W2E) was ba8829af...
   assert.equal(
     sha(SAMPLE_HOMEPAGE_PROJECTS.map((p) => ({ id: p.id, instructions: p.instructions }))),
-    'ba8829afa33e39c9b2b40634e67f1a472ce37c10bb5766def25c774994e073b3',
+    '91b800cd5eb77d5b69ee479001eaa7f14817c0f192cf5e8c086bf28a5b766006',
   );
 });
 
@@ -3089,10 +3089,10 @@ test('Task 2F.5.3-W2B-IMPLEMENT: P11 adult-control safety and P12 optional purpl
     sha(p12.instructions),
     '3857058bb6ef6450bbc5f11478114780e678487d6e3c88234c49aeba7db8f84e',
   );
-  // Updated after authorized W2E-IMPLEMENTATION (P17 Steps 2-3); pre-W2E (post-W2D) was e2aa39d7...
+  // Updated after authorized W2F-IMPLEMENTATION (P14 Steps 1–3, P15 Step 4); pre-W2F (post-W2E) was ba8829af...
   assert.equal(
     sha(SAMPLE_HOMEPAGE_PROJECTS.map((p) => ({ id: p.id, instructions: p.instructions }))),
-    'ba8829afa33e39c9b2b40634e67f1a472ce37c10bb5766def25c774994e073b3',
+    '91b800cd5eb77d5b69ee479001eaa7f14817c0f192cf5e8c086bf28a5b766006',
   );
 });
 
@@ -3168,15 +3168,15 @@ test('Task 2F.5.3-W2C-IMPLEMENT: P3, P18, and P20 enforce owner-authorized safet
   assert.equal(sha(p20.instructions[0]), 'f4fdfdf2dc3ffad0e6bdf55afe6a9cd1be0f0c26fabc2115b0cd3ade8ce0168d');
   assert.equal(sha(p20.instructions[4]), 'ca6843551d1743b6d77f071668b6c8b02f8420d58c858cfb6845d73aadae5db8');
   const excluded = new Set(['natural-ph-indicator-lab', 'conic-sections-3d-cone', 'aqi-particulate-pollution-chart']);
-  // Updated after authorized W2E-IMPLEMENTATION (P17 Steps 2-3); pre-W2E was 0c1a59ac...
+  // Updated after authorized W2F-IMPLEMENTATION (P14 Steps 1–3, P15 Step 4); pre-W2F (post-W2E) was 4388234b...
   assert.equal(
     sha(SAMPLE_HOMEPAGE_PROJECTS.filter((p) => !excluded.has(p.id)).map((p) => ({ id: p.id, instructions: p.instructions }))),
-    '4388234b40fd604cee5120223537e2ce09fbcf0797c9131525af102d3dea162e',
+    '79a836457c257dbed14c0b1e936e66740673c92b0d284080f95e93339c1b0952',
   );
-  // Recalculated post-W2E-IMPLEMENTATION ALL20 instructions[] aggregate hash (pre-W2E / post-W2D: e2aa39d7...)
+  // Recalculated post-W2F-IMPLEMENTATION ALL20 instructions[] aggregate hash (pre-W2F / post-W2E: ba8829af...)
   assert.equal(
     sha(SAMPLE_HOMEPAGE_PROJECTS.map((p) => ({ id: p.id, instructions: p.instructions }))),
-    'ba8829afa33e39c9b2b40634e67f1a472ce37c10bb5766def25c774994e073b3',
+    '91b800cd5eb77d5b69ee479001eaa7f14817c0f192cf5e8c086bf28a5b766006',
   );
 });
 
@@ -3275,14 +3275,14 @@ test('Task 2F.5.4-W2D-IMPLEMENT: P1, P2, P4, P7, and P9 apply owner-authorized d
   assert.equal(sha(p10), '8b4427f3611b5b8eb43877c83f54f254353b565282c42a5b26646b8a6ab7c018');
   assert.equal(sha(p10.safetyInstructions), '169f67638f30425f4dc86a696b4a5aa08459b0cdea8719a7415087169281adf7');
   const w2dModified = new Set(['plant-cell-3d-cross-section', 'periscope-reflection-model', 'hydraulic-syringe-lift']);
-  // Updated after authorized W2E-IMPLEMENTATION (P17 Steps 2-3); pre-W2E was e374bc50...
+  // Updated after authorized W2F-IMPLEMENTATION (P14 Steps 1–3, P15 Step 4); pre-W2F (post-W2E) was d8e3bbf2...
   assert.equal(
     sha(SAMPLE_HOMEPAGE_PROJECTS.filter((p) => !w2dModified.has(p.id)).map((p) => ({ id: p.id, instructions: p.instructions }))),
-    'd8e3bbf22146386716884896415f840549d378dd6af44267aee93803aac7f8f7',
+    '77888ae2ed084e3cd15d78b84d02bcc7ad44d6531c9e351176ef821cf4f08262',
   );
   assert.equal(
     sha(SAMPLE_HOMEPAGE_PROJECTS.map((p) => ({ id: p.id, instructions: p.instructions }))),
-    'ba8829afa33e39c9b2b40634e67f1a472ce37c10bb5766def25c774994e073b3',
+    '91b800cd5eb77d5b69ee479001eaa7f14817c0f192cf5e8c086bf28a5b766006',
   );
 });
 
@@ -3346,13 +3346,136 @@ test('Task 2F.5.5-W2E-IMPLEMENTATION: P17 applies authorized safety, A4 butt joi
   assert.equal(sha(p17.instructions.slice(3)), '3f0732cefe308542a6abccdf0a08eb6590089b126c346f49e656ef2e91b22ddd');
   assert.equal(sha(p8), '9635437533645d33c334aa4fbdacb8a72787ddb5d1e8a56c4ff29ab1ef905f6f');
   assert.equal(sha(p10), '8b4427f3611b5b8eb43877c83f54f254353b565282c42a5b26646b8a6ab7c018');
+  // Updated after authorized W2F-IMPLEMENTATION (P14 Steps 1–3, P15 Step 4); pre-W2F (post-W2E) was cf8b85da...
   assert.equal(
     sha(SAMPLE_HOMEPAGE_PROJECTS.filter((p) => p.id !== 'pascals-triangle-galton-board').map((p) => ({ id: p.id, instructions: p.instructions }))),
-    'cf8b85da8a542150ed67671265d3cadfab072bccfcba4c0a33362744c3479b43',
+    '18c1d534f754d3ea6094a41f5297a001aa2e45755dabf9b19137841c4b7574a7',
   );
   assert.equal(
     sha(SAMPLE_HOMEPAGE_PROJECTS.map((p) => ({ id: p.id, instructions: p.instructions }))),
-    'ba8829afa33e39c9b2b40634e67f1a472ce37c10bb5766def25c774994e073b3',
+    '91b800cd5eb77d5b69ee479001eaa7f14817c0f192cf5e8c086bf28a5b766006',
+  );
+});
+
+test('Task 2F.5.6-W2F-IMPLEMENTATION: P13, P14, and text-only P15 enforce authorized adult safety, materials, cavity, disclosures, DNA invariants, and locks', () => {
+  const byId = new Map(SAMPLE_HOMEPAGE_PROJECTS.map((p) => [p.id, p]));
+  const sha = (value: unknown) =>
+    createHash('sha256').update(JSON.stringify(value)).digest('hex');
+
+  const p13 = byId.get('electrolyte-conductivity-tester');
+  const p14 = byId.get('potato-osmosis-experiment');
+  const p15 = byId.get('dna-double-helix-3d-model');
+  const p8 = byId.get('solar-oven-box-cooker');
+  const p10 = byId.get('ohms-law-series-parallel-board');
+  assert.ok(p13 && p14 && p15 && p8 && p10);
+
+  // --- P13: adult sharpening, no stripping wording, >=500 ml distilled water, ₹0 prep tools, 0.25 W resistor, disclosures, budget ---
+  assert.match(p13.safetyInstructions[3] ?? '', /An adult must sharpen both ends of the wooden pencils/i);
+  assert.doesNotMatch(p13.safetyInstructions[3] ?? '', /Ask an adult for help/i);
+  assert.doesNotMatch(p13.safetyInstructions[1] ?? '', /\bstripping\b/i);
+  assert.match(p13.safetyInstructions[1] ?? '', /alligator clips/i);
+  assert.equal(sha([p13.safetyInstructions[0], p13.safetyInstructions[2]]), 'fb3f22cae75eec522fba81d1cc7e427e753658a802371b8a7e401a44a43d2dd1');
+  assert.equal(sha(p13.instructions), '9077ec1d34907f609598610f9d27eb3fa56bcb19b369f548e737b679b1ce9d81');
+
+  const p13CupFillMatch = (p13.instructions[2]?.instruction ?? '').match(/five clean cups with (\d+)\s*ml distilled water/i);
+  const p13WaterMatMatch = (p13.materials[4]?.name ?? '').match(/at least (\d+)\s*ml total/i);
+  assert.ok(p13CupFillMatch && p13WaterMatMatch);
+  const p13RequiredCupWaterMl = 5 * Number(p13CupFillMatch[1]);
+  const p13SuppliedWaterMl = Number(p13WaterMatMatch[1]);
+  assert.ok(p13SuppliedWaterMl >= 500 && p13SuppliedWaterMl > p13RequiredCupWaterMl, 'Supplied distilled water must be >= 500 ml and cover 5 cups + rinses');
+
+  const p13ResistorMatch = (p13.materials[1]?.name ?? '').match(/(\d+)-ohm resistor \(([\d.]+)\s*W/i);
+  assert.ok(p13ResistorMatch);
+  const rOhm = Number(p13ResistorMatch[1]);
+  const rRatingW = Number(p13ResistorMatch[2]);
+  const maxFreshAlkalinePowerW = (3.2 - 1.8) ** 2 / rOhm;
+  assert.ok(rOhm === 100 && rRatingW === 0.25 && maxFreshAlkalinePowerW < rRatingW);
+
+  const p13PrepTools = p13.materials[5];
+  assert.ok(p13PrepTools && p13PrepTools.estimatedPriceInr === 0);
+  assert.match(p13PrepTools.name, /measuring spoons/i);
+  assert.match(p13PrepTools.name, /metric ruler/i);
+  assert.match(p13PrepTools.name, /labels and marker/i);
+  assert.match(p13PrepTools.name, /pencil sharpener/i);
+
+  assert.match(p13.estimatedBudget.note, /not live-verified quotes/i);
+  assert.match(p13.imageReferences[0]?.caption ?? '', /Illustrative schematic.*not to scale.*not physically validated/i);
+  const p13Subtotal = calculateMaterialsEstimatedTotal(p13.materials);
+  assert.equal(p13Subtotal.valid, true);
+  if (p13Subtotal.valid) {
+    assert.equal(p13Subtotal.totalInr, 195);
+    assert.equal(p13.estimatedBudget.minInr, 155);
+    assert.equal(p13.estimatedBudget.maxInr, 230);
+  }
+
+  // --- P14: adult cutting in Steps 1 & 3, rounded cavity width & fill vs 20 ml stock, caption, preserved constraints ---
+  assert.match(p14.instructions[0]?.instruction ?? '', /have an adult peel the lower half of each, slice a flat bottom.*carve\/scoop/i);
+  assert.doesNotMatch(p14.instructions[0]?.instruction ?? '', /\(with adult supervision\)/i);
+  assert.match(p14.instructions[2]?.instruction ?? '', /have an adult cut two uniform skin-free rectangular strips/i);
+  assert.equal(sha(p14.instructions.slice(3)), '6402b76430f77be4e2757d276772c6b52ab7c733953906101560341c5922d601');
+  assert.equal(sha(p14.safetyInstructions), 'cff980b01beb588bdc3d802dc759be479af2c10ea7effda09c105339f6e0a729');
+
+  const cavityWidthMatch = (p14.instructions[0]?.instruction ?? '').match(/rounded spoon-scooped top cavity ~([\d.]+)–([\d.]+)\s*cm wide/i);
+  const sugarStockMatch = (p14.instructions[1]?.instruction ?? '').match(/50% w\/v sugar stock \((\d+)\s*ml final volume\)/i);
+  const cavityFillMatch = (p14.instructions[1]?.instruction ?? '').match(/spoon ~(\d+)–(\d+)\s*ml of 50% w\/v sugar stock/i);
+  assert.ok(cavityWidthMatch && sugarStockMatch && cavityFillMatch);
+  assert.equal(Number(cavityWidthMatch[1]), 2.0);
+  assert.equal(Number(cavityWidthMatch[2]), 2.5);
+  assert.ok(Number(cavityFillMatch[2]) < Number(sugarStockMatch[1]));
+  assert.match(p14.instructions[1]?.instruction ?? '', /maximum fill of approximately half the cavity height without exceeding the 20 ml stock/i);
+  assert.match(p14.imageReferences[0]?.caption ?? '', /Illustrative schematic.*not to scale.*not physically validated/i);
+  assert.equal(p14.shortDescription.toLowerCase().includes('isotonic'), false);
+  const p14Subtotal = calculateMaterialsEstimatedTotal(p14.materials);
+  assert.equal(p14Subtotal.valid, true);
+  if (p14Subtotal.valid) {
+    assert.equal(p14Subtotal.totalInr, 90);
+    assert.equal(p14.estimatedBudget.minInr, 80);
+    assert.equal(p14.estimatedBudget.maxInr, 130);
+  }
+
+  // --- P15: text-only adult cutting/piercing/wire-snipping, caption disclaimer, preserved DNA mechanics & geometry ---
+  assert.match(p15.safetyInstructions[0] ?? '', /An adult must perform all craft-wire snipping/i);
+  assert.match(p15.safetyInstructions[2] ?? '', /have an adult perform all piercing with the pushpin or awl/i);
+  assert.doesNotMatch(p15.safetyInstructions[2] ?? '', /ask an adult to assist/i);
+  assert.match(p15.safetyInstructions[3] ?? '', /An adult must perform all cutting or sawing/i);
+  assert.doesNotMatch(p15.safetyInstructions[3] ?? '', /Ask an adult to supervise cutting or sawing/i);
+  assert.match(p15.instructions[3]?.instruction ?? '', /With protective glasses worn, have an adult snip two 65\.0 cm backbone rails/i);
+  assert.match(p15.imageReferences[0]?.caption ?? '', /\(analytical schematic; not to scale; not physically prototype-tested\)\./i);
+  assert.equal(sha(p15.instructions.slice(0, 3)), '3d0774dab60e62f090f7b12b8b19bbe787a8d52b5d62e4ee58b3c894d7aa7e79');
+  assert.equal(sha(p15.instructions[4]), 'e7dc15ff9c6f3098fd025c047cce2339c0bb0997ac535046e9cd7af87d57f11a');
+  assert.equal(sha([p15.safetyInstructions[1], ...p15.safetyInstructions.slice(4)]), '95b102e01eeba2c01a691e6329ac99c0ac1ec7d6a097bd71b5809f21fc304c31');
+
+  // DNA mechanics invariants remain untouched
+  assert.equal(DNA_HELIX_SPEC.rungCount, 10);
+  assert.equal(DNA_HELIX_SPEC.totalRungWidthCm, 9.5);
+  assert.equal(computeHelixWireRadiusCm().railSpacingCm, 8.5);
+  assert.equal(computeHelixVerticalHeightCm().verticalHeightCm, 30.6);
+  assert.equal(computeRotationPerGapDeg(), 40);
+  assert.ok(Math.abs(computeHelicalArcLengthCm() - 40.61) < 0.05);
+  assert.equal(computeWireAllocationBreakdownCm().totalSpoolCm, 200);
+  assert.equal(computeStrandBeadMapping().totalActiveBeads, 40);
+  const p15Subtotal = calculateMaterialsEstimatedTotal(p15.materials);
+  assert.equal(p15Subtotal.valid, true);
+  if (p15Subtotal.valid) {
+    assert.equal(p15Subtotal.totalInr, 250);
+    assert.equal(p15.estimatedBudget.minInr, 190);
+    assert.equal(p15.estimatedBudget.maxInr, 290);
+  }
+
+  // --- Unrelated-project & aggregate locks ---
+  assert.equal(sha(p8), '9635437533645d33c334aa4fbdacb8a72787ddb5d1e8a56c4ff29ab1ef905f6f');
+  assert.equal(sha(p10), '8b4427f3611b5b8eb43877c83f54f254353b565282c42a5b26646b8a6ab7c018');
+  assert.equal(
+    sha(
+      SAMPLE_HOMEPAGE_PROJECTS.filter(
+        (p) => !['electrolyte-conductivity-tester', 'potato-osmosis-experiment', 'dna-double-helix-3d-model'].includes(p.id),
+      ).map((p) => ({ id: p.id, instructions: p.instructions })),
+    ),
+    'ecc14f3505c5ce17639d57ac6a0753b817ed70b42f5e8f9d1e1def802f160774',
+  );
+  assert.equal(
+    sha(SAMPLE_HOMEPAGE_PROJECTS.map((p) => ({ id: p.id, instructions: p.instructions }))),
+    '91b800cd5eb77d5b69ee479001eaa7f14817c0f192cf5e8c086bf28a5b766006',
   );
 });
 
