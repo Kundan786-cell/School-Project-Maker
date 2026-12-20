@@ -1004,3 +1004,49 @@ test('12. renders Wave 2B upgraded faraday-induction and three-jar chromatograph
   assert.match(chromHtml, /Schematic only — illustrated dye positions are not experimental results/);
 });
 
+test('13. renders Wave 2C upgraded conic-sections and aqi-particulate-chart SVG diagrams', () => {
+  const conicHtml = renderToStaticMarkup(
+    createElement(ProjectVisualContent, {
+      visualKey: 'conic-sections',
+      alt: 'Conic sections diagram',
+      title: 'Conic Sections',
+    }),
+  );
+  // 4 distinct cone groups matching 3:1 height:half-base (h=108, r=36 -> α = arctan(4/12) ≈ 18.43°)
+  for (const name of ['circle', 'ellipse', 'parabola', 'hyperbola']) {
+    assert.ok(conicHtml.includes(`data-cone="${name}"`), `Missing cone group ${name}`);
+  }
+  assert.match(conicHtml, /points="62,108 26,216 98,216"/);
+  assert.match(conicHtml, /points="246,108 210,216 282,216"/);
+  assert.match(conicHtml, /Hand-Cut Florist Foam Cones \(Adult Cutting Only\)/);
+  assert.match(conicHtml, /Single-Cone Hyperbola Nappe/);
+  assert.match(conicHtml, /α ≈ 18\.43° \(18\.4° rounded, h = 12 cm, r = 4 cm\)/);
+  assert.match(conicHtml, /Clay is non-equivalent/);
+  assert.equal(/Foam\/Clay Cones/.test(conicHtml), false);
+
+  const aqiHtml = renderToStaticMarkup(
+    createElement(ProjectVisualContent, {
+      visualKey: 'aqi-particulate-chart',
+      alt: 'AQI chart diagram',
+      title: 'AQI Chart',
+    }),
+  );
+  // Centered NAQI band group containing all 6 numeric bands symmetrically across x=35..365
+  const bandMatch = aqiHtml.match(/<g data-component="naqi-bands">([\s\S]*?)<\/g><circle/);
+  assert.ok(bandMatch, 'Missing naqi-bands group');
+  for (const range of ['0–50', '51–100', '101–200', '201–300', '301–400', '401–500']) {
+    assert.ok(bandMatch[1].includes(range), `Missing NAQI range ${range} inside naqi-bands`);
+  }
+  assert.match(bandMatch[1], /x="35" y="90" width="50"/);
+  assert.match(bandMatch[1], /x="315" y="90" width="50"/);
+  // Scoped PM2.5 highlight-ring disclosure & visibility sizing note
+  const ringMatch = aqiHtml.match(/<g data-component="pm25-highlight-ring">([\s\S]*?)<\/g>/);
+  assert.ok(ringMatch, 'Missing pm25-highlight-ring group');
+  assert.match(ringMatch[1], /Highlight ring/);
+  assert.match(ringMatch[1], /\(not to scale\)/);
+  assert.match(aqiHtml, /dot enlarged \(r=1\.5 vs 1\.0 px\)/);
+  assert.match(aqiHtml, /calibrated station sub-indices/);
+  assert.match(aqiHtml, /cannot measure PM2\.5 or AQI/);
+});
+
+

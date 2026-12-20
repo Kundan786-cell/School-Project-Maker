@@ -2953,9 +2953,10 @@ test('Task 2F.5.3-W1B-A: P7, P9 and P10 enforce direct adult-control safety word
     sha(p10.instructions),
     '9fa217ce7d3a8cca5f7aaa7eb3bed25f39a2706ad431f2d76db2d58291ccf83d',
   );
+  // Updated after authorized W2C-IMPLEMENT and W2C-F1 (P18 Step 3 adult dust-disposal clarification); pre-W2C-F1 was 387b4db7...
   assert.equal(
     sha(SAMPLE_HOMEPAGE_PROJECTS.map((p) => ({ id: p.id, instructions: p.instructions }))),
-    '99d2c03f80ba5e5e3b6673f50693a75ec3dec129cddfc2b6e77ccea1e90d3679',
+    '042eda0d56300dad3b467158711e0c13536b8e7417ce5415e47ee2cf079f8b7d',
   );
 });
 
@@ -3088,9 +3089,94 @@ test('Task 2F.5.3-W2B-IMPLEMENT: P11 adult-control safety and P12 optional purpl
     sha(p12.instructions),
     '3857058bb6ef6450bbc5f11478114780e678487d6e3c88234c49aeba7db8f84e',
   );
+  // Updated after authorized W2C-IMPLEMENT and W2C-F1 (P18 Step 3 adult dust-disposal clarification); pre-W2C-F1 was 387b4db7...
   assert.equal(
     sha(SAMPLE_HOMEPAGE_PROJECTS.map((p) => ({ id: p.id, instructions: p.instructions }))),
-    '99d2c03f80ba5e5e3b6673f50693a75ec3dec129cddfc2b6e77ccea1e90d3679',
+    '042eda0d56300dad3b467158711e0c13536b8e7417ce5415e47ee2cf079f8b7d',
   );
 });
+
+test('Task 2F.5.3-W2C-IMPLEMENT: P3, P18, and P20 enforce owner-authorized safety, accuracy, budget, and step locks', () => {
+  const byId = new Map(SAMPLE_HOMEPAGE_PROJECTS.map((p) => [p.id, p]));
+  const sha = (value: unknown) =>
+    createHash('sha256').update(JSON.stringify(value)).digest('hex');
+
+  const p3 = byId.get('natural-ph-indicator-lab');
+  const p18 = byId.get('conic-sections-3d-cone');
+  const p20 = byId.get('aqi-particulate-pollution-chart');
+  assert.ok(p3 && p18 && p20);
+
+  // P3: editable mild-soap pH wording corrected (no fixed ~pH 10 in P3 data)
+  const p3Editable = [
+    p3.detailedDescription,
+    p3.educationalExplanation,
+    p3.imageReferences[0]?.alt ?? '',
+    p3.imageReferences[0]?.caption ?? '',
+  ].join(' | ');
+  assert.equal(/~pH\s*10/i.test(p3Editable), false);
+  assert.match(p3.detailedDescription, /near-neutral to mildly alkaline.*varying by product/i);
+  assert.match(p3.educationalExplanation, /near-neutral to mildly alkaline.*varying by product/i);
+  assert.match(p3.imageReferences[0]?.caption ?? '', /not fixed without measurement/i);
+  // P3: liquid volume clarification (70 ml prepared = 50 ml + 20 ml vs 20 ml used = 10 ml per sample), adult Step 1, safety, ₹0 tools, ₹160 budget
+  assert.match(p3.materials[2]?.name ?? '', /10 ml per test sample, 20 ml total per pair; dilute vinegar 1:1/i);
+  assert.match(p3.materials[3]?.name ?? '', /70 ml total prepared: ½ tsp baking soda in 50 ml water \+ a few drops of mild soap diluted in 20 ml water; 20 ml total used—10 ml per sample; actual soap pH varies by product/i);
+  assert.equal(/20 ml (total )?prepared/i.test(p3.materials[3]?.name ?? ''), false);
+  assert.equal(p3.materials[3]?.estimatedPriceInr, 20);
+  assert.match(p3.detailedDescription, /baking soda solution \(½ tsp dissolved in 50 ml drinking water\).*mild liquid soap solution \(a few drops diluted in 20 ml water\).*70 ml total liquid is prepared \(50 ml \+ 20 ml\), while 20 ml total is used for testing \(10 ml per sample\)/i);
+  assert.equal(/20 ml (total )?prepared/i.test(p3.detailedDescription), false);
+  assert.equal(p3.materials[5]?.estimatedPriceInr, 0);
+  assert.match(p3.instructions[0]?.instruction ?? '', /An adult must finely shred three red cabbage leaves using the kitchen knife/i);
+  assert.match(p3.safetyInstructions[0] ?? '', /An adult must perform all knife cutting and shredding/i);
+  assert.match(p3.safetyInstructions[1] ?? '', /glass test tubes or glass jars, an adult must handle, place, and remove them/i);
+  assert.match(p3.safetyInstructions[2] ?? '', /eye protection.*stains.*spills.*wash hands/i);
+  assert.equal(p3.materials.reduce((s, m) => s + m.estimatedPriceInr, 0), 160);
+  assert.equal(p3.estimatedBudget.minInr, 120);
+  assert.equal(p3.estimatedBudget.maxInr, 180);
+
+  // P18: adult cutting/trimming across Steps 1-4, hot-wire prohibition, dust/eye/handwashing/toothpick/transparency safety, α ≈ 18.43°, ₹175 budget
+  assert.match(p18.instructions[0]?.instruction ?? '', /18\.43°.*An adult must perform any light base trimming and all cardboard cutting/i);
+  assert.match(p18.instructions[1]?.instruction ?? '', /an adult must perform all sawing cuts.*fingers well behind the cutting line/i);
+  assert.match(p18.instructions[2]?.instruction ?? '', /an adult must perform all sawing cuts for Cone 3.*Cone 4.*Once the blade is guarded and put away, an adult must brush foam dust onto scrap paper for bin disposal.*Students must not independently handle cutting tools or foam dust/i);
+  assert.match(p18.instructions[3]?.instruction ?? '', /An adult must cut and trim the four plane inserts.*blunt any sharp cut corners/i);
+  assert.match(p18.safetyInstructions[0] ?? '', /Hot-wire foam cutters are strictly prohibited/i);
+  assert.match(p18.safetyInstructions[1] ?? '', /eye protection.*dust mask.*foam dust.*toothpicks.*wash hands/i);
+  assert.equal(p18.materials[5]?.estimatedPriceInr, 0);
+  assert.equal(p18.materials.reduce((s, m) => s + m.estimatedPriceInr, 0), 175);
+  assert.equal(p18.estimatedBudget.minInr, 140);
+  assert.equal(p18.estimatedBudget.maxInr, 220);
+
+  // P20: 6 numeric NAQI bands, calibrated sub-index explanation, Control Card C prep, tacky jelly, required handwashing, ₹0 supplies, ₹185 budget
+  for (const band of ['0–50', '51–100', '101–200', '201–300', '301–400', '401–500']) {
+    assert.ok(p20.educationalExplanation.includes(band), `Missing NAQI range ${band} in P20 explanation`);
+  }
+  assert.match(p20.educationalExplanation, /pollutant sub-indices from calibrated regulatory monitoring stations/i);
+  assert.match(p20.educationalExplanation, /cannot measure PM2\.5\/PM10 or produce an actual AQI reading/i);
+  assert.match(p20.instructions[1]?.instruction ?? '', /three white index cards.*Card C \("Unexposed Control"\)/i);
+  assert.match(p20.instructions[2]?.instruction ?? '', /adult supervision for elevated ledges or balconies.*severe pollution or heavy smog/i);
+  assert.equal(/\bdried control\b/i.test(p20.instructions[3]?.tip ?? ''), false);
+  assert.match(p20.instructions[3]?.tip ?? '', /never dries and stays tacky.*clear protective sleeve/i);
+  assert.match(p20.safetyInstructions[0] ?? '', /adult must supervise elevated balcony or ledge access.*severe pollution or heavy smog/i);
+  assert.match(p20.safetyInstructions[1] ?? '', /Handwashing with soap and water is required.*not a substitute for handwashing/i);
+  assert.equal(p20.materials[4]?.estimatedPriceInr, 0);
+  assert.equal(p20.materials.reduce((s, m) => s + m.estimatedPriceInr, 0), 185);
+  assert.equal(p20.estimatedBudget.minInr, 130);
+  assert.equal(p20.estimatedBudget.maxInr, 210);
+
+  // Hard locks: P3 Steps 2-5, P18 Step 5, P20 Steps 1 & 5, and all 17 unrelated projects' instructions[] remain byte-identical
+  assert.equal(sha(p3.instructions.slice(1)), '1dd692cec04d50c7f6360506866deb730b0b8d6e73c8966ce2c5051b63af53f4');
+  assert.equal(sha(p18.instructions.slice(4)), 'd4267f69e870d8344ad1641922885bc484a92d752aead6305216d0bacf666a4c');
+  assert.equal(sha(p20.instructions[0]), 'f4fdfdf2dc3ffad0e6bdf55afe6a9cd1be0f0c26fabc2115b0cd3ade8ce0168d');
+  assert.equal(sha(p20.instructions[4]), 'ca6843551d1743b6d77f071668b6c8b02f8420d58c858cfb6845d73aadae5db8');
+  const excluded = new Set(['natural-ph-indicator-lab', 'conic-sections-3d-cone', 'aqi-particulate-pollution-chart']);
+  assert.equal(
+    sha(SAMPLE_HOMEPAGE_PROJECTS.filter((p) => !excluded.has(p.id)).map((p) => ({ id: p.id, instructions: p.instructions }))),
+    '94ccc592f6814b9055cd501a6bef05fd9b584c32352892fcdfc2a5a74748a3df',
+  );
+  // Recalculated post-W2C-F1 ALL20 instructions[] aggregate hash (pre-W2C-F1: 387b4db7..., pre-W2C: 99d2c03f...)
+  assert.equal(
+    sha(SAMPLE_HOMEPAGE_PROJECTS.map((p) => ({ id: p.id, instructions: p.instructions }))),
+    '042eda0d56300dad3b467158711e0c13536b8e7417ce5415e47ee2cf079f8b7d',
+  );
+});
+
 

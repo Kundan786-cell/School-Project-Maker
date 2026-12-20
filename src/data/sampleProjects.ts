@@ -300,7 +300,7 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
     shortDescription:
       'Controlled color-shift experiment using red cabbage anthocyanin extract to classify common household acids, neutrals, and bases.',
     detailedDescription:
-      'Students prepare a safe plant-based pH indicator by steeping chopped red cabbage leaves in warm water to extract anthocyanin pigments. Testing small measured volumes of lemon juice, diluted vinegar, drinking water, baking soda solution, and mild liquid soap produces a clear visual color gradient across acidic, neutral, and basic solutions.',
+      'Students prepare a safe plant-based pH indicator by steeping chopped red cabbage leaves in warm water to extract anthocyanin pigments. Testing 10 ml per sample of lemon juice, diluted white vinegar (1:1 with drinking water), drinking water, baking soda solution (½ tsp dissolved in 50 ml drinking water), and mild liquid soap solution (a few drops diluted in 20 ml water) produces a clear visual color gradient across acidic, neutral, and mildly alkaline solutions. For the baking soda and mild soap pair, 70 ml total liquid is prepared (50 ml + 20 ml), while 20 ml total is used for testing (10 ml per sample). Mild liquid soap is near-neutral to mildly alkaline, with actual pH varying by product—do not assume a fixed value without measurement.',
     classes: [7, 8, 9, 10],
     classLabel: 'Classes 7–10',
     subject: 'Chemistry',
@@ -311,7 +311,7 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
       currency: 'INR',
       minInr: 120,
       maxInr: 180,
-      note: 'Estimated kitchen-supply and basic stationery test-tube cost in INR; varies if school lab glassware is borrowed.',
+      note: 'Estimated kitchen-supply and basic stationery test-tube cost in INR; varies if school lab glassware is borrowed. Household preparation tools (heat-safe bowl, strainer, adult-only kitchen knife, measuring cup/spoon, white paper backdrop, and marker/labels) are reused items at ₹0 added cost.',
     },
     materials: [
       {
@@ -328,13 +328,13 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
         alternativeMaterial: 'Five identical clear small glass jars or disposable cups',
       },
       {
-        name: 'Fresh lemon juice and white vinegar (acidic samples)',
+        name: 'Fresh lemon juice and white vinegar (acidic samples; 10 ml per test sample, 20 ml total per pair; dilute vinegar 1:1 with drinking water)',
         quantity: 20,
         unit: 'ml',
         estimatedPriceInr: 20,
       },
       {
-        name: 'Baking soda and mild soap solution (basic samples)',
+        name: 'Baking soda and mild liquid soap (70 ml total prepared: ½ tsp baking soda in 50 ml water + a few drops of mild soap diluted in 20 ml water; 20 ml total used—10 ml per sample; actual soap pH varies by product)',
         quantity: 20,
         unit: 'ml',
         estimatedPriceInr: 20,
@@ -345,13 +345,20 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
         unit: 'set',
         estimatedPriceInr: 15,
       },
+      {
+        name: 'Household preparation tools: heat-safe bowl, strainer, kitchen knife (adult-only), measuring cup/spoon, white paper backdrop, and marker/labels',
+        quantity: 1,
+        unit: 'set',
+        estimatedPriceInr: 0,
+        alternativeMaterial: 'Reused household or classroom tools at zero added cost',
+      },
     ],
     instructions: [
       {
         stepNumber: 1,
         title: 'Extract the natural anthocyanin indicator',
         instruction:
-          'Finely shred three red cabbage leaves, place them in a heat-safe bowl with 250 ml of warm water (with adult help), let steep for 15 minutes until deep purple, and strain out the solid leaves.',
+          'An adult must finely shred three red cabbage leaves using the kitchen knife and safely handle and pour 250 ml of warm water into a heat-safe bowl; let steep for 15 minutes until deep purple, and have an adult strain out the solid leaves once cooled enough to handle safely.',
       },
       {
         stepNumber: 2,
@@ -380,22 +387,22 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
       },
     ],
     educationalExplanation:
-      'Red cabbage leaves contain water-soluble flavonoid pigments called anthocyanins. The molecular structure of anthocyanin changes reversibly depending on hydrogen ion (H+) concentration in solution, which alters which wavelengths of visible light the molecule absorbs. In acidic solutions (low pH, higher H+ concentration), anthocyanin appears bright pink or red; near neutral pH 7 it remains purple-violet; and in basic/alkaline solutions (higher pH), it shifts toward blue and bluish-green.',
+      'Red cabbage leaves contain water-soluble flavonoid pigments called anthocyanins. The molecular structure of anthocyanin changes reversibly depending on hydrogen ion (H+) concentration in solution, which alters which wavelengths of visible light the molecule absorbs. In acidic solutions (low pH, higher H+ concentration), anthocyanin appears bright pink or red; near neutral pH 7 it remains purple-violet; and in basic/alkaline solutions (higher pH), it shifts toward blue and bluish-green. Mild liquid soap is typically near-neutral to mildly alkaline, with actual pH varying by product formulation, so do not assign a fixed pH value without measuring it (for example, with calibrated pH paper or a pH meter).',
     learningObjectives: [
       'Distinguish acids, neutral substances, and bases using repeatable colorimetric observations.',
       'Explain the role of a neutral control sample in a fair chemistry experiment.',
       'Relate hydrogen ion concentration (pH scale 0–14) to reversible natural indicator color changes.',
     ],
     safetyInstructions: [
-      'Have an adult handle hot or warm water and kitchen knives when preparing the cabbage extract.',
-      'Use only mild household food and soap samples—never mix strong mineral acids, drain cleaners, or bleach.',
-      'Do not taste any test mixtures, avoid eye contact, and wash hands thoroughly after completing the experiment.',
+      'An adult must perform all knife cutting and shredding of red cabbage leaves and control all handling, pouring, and straining of hot or warm water.',
+      'Use only mild household food and soap samples—never mix strong mineral acids, drain cleaners, or bleach. If using glass test tubes or glass jars, an adult must handle, place, and remove them to prevent breakage.',
+      'Wear splash-safe eye protection if available, avoid eye contact, never taste any test mixtures, protect the table against purple cabbage stains and wipe spills immediately, and wash hands thoroughly after completing the experiment.',
     ],
     imageReferences: [
       {
         visualKey: 'chemistry-diagram',
-        alt: 'Technical diagram of natural acid-base pH indicator test tubes spanning illustrative household pH values from ~pH 2 to ~pH 10',
-        caption: 'Illustrative household pH color scale produced by red cabbage anthocyanin extract (~pH 2 to ~pH 10).',
+        alt: 'Technical diagram of natural acid-base pH indicator test tubes spanning illustrative household acidic, neutral, and mildly alkaline solutions (actual mild soap pH varies by product)',
+        caption: 'Illustrative household pH color scale using red cabbage anthocyanin extract; mild soap is near-neutral to mildly alkaline (actual pH varies by product, not fixed without measurement).',
       },
     ],
     isFeatured: true,
@@ -1995,7 +2002,7 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
       currency: 'INR',
       minInr: 140,
       maxInr: 220,
-      note: 'Estimated INR pricing for 4 florist foam cones, transparency sheets, cardboard display base, and paint; V-cradle, optional clay-funnel forms, wooden toothpicks, and label cards use reused household/classroom items at zero added cost.',
+      note: 'Estimated INR pricing for 4 florist foam cones, transparency sheets, cardboard display base, and paint; V-cradle, optional clay-funnel forms, wooden toothpicks, label cards, adult-supplied cutting tools/mat, scissors, dust brush/scrap paper, eye protection (optional dust mask), and glue/tape use reused household/classroom items at zero added cost.',
     },
     materials: [
       {
@@ -2031,32 +2038,39 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
         estimatedPriceInr: 0,
         alternativeMaterial: 'Small label cards trimmed from scrap cardstock offcuts at zero added cost',
       },
+      {
+        name: 'Adult-supplied tools & safety gear: fine serrated craft blade, protected cutting mat, scissors, dust brush and scrap paper, safety glasses (optional dust mask), and PVA glue/tape',
+        quantity: 1,
+        unit: 'set',
+        estimatedPriceInr: 0,
+        alternativeMaterial: 'Reused household or classroom tools and safety gear at zero added cost',
+      },
     ],
     instructions: [
       {
         stepNumber: 1,
         title: 'Mark plane-angle guides on four florist foam cones',
         instruction:
-          'Verify all four pre-formed high-density florist foam cones have flat level bases (~4 cm radius, 12 cm height, semi-vertical angle α ≈ 18.4°; trim lightly if uneven) and mark axis and cutting guidelines (90°, ~45°, 18.4°, 0°) with a marker. Build a notched V-cradle from scrap cardboard to hold each cone steady without crushing the foam. (Note: the clay substitute is not equivalent—clay cones require multi-day drying and must be sliced leather-hard before turning brittle.)',
+          'Verify all four pre-formed high-density florist foam cones have flat level bases (~4 cm radius, 12 cm height, semi-vertical angle α = arctan(4/12) ≈ 18.43°, rounded 18.4°). An adult must perform any light base trimming and all cardboard cutting to build the notched V-cradle jig; students may then mark the axis and cutting guidelines (90°, ~45°, 18.4°, 0°) with a marker. (Note: the clay substitute is not equivalent—clay cones require multi-day drying and must be sliced leather-hard before turning brittle.)',
       },
       {
         stepNumber: 2,
         title: 'Slice Circle (β = 90°) and Ellipse (α < β < 90°) foam cones',
         instruction:
-          'Resting each florist foam cone securely in the notched cardboard V-cradle, have an adult saw steadily in long smooth strokes with a fine serrated craft blade: Cone 1 horizontally parallel to the base (β = 90°) to separate a flat circular upper cap from the lower frustum base, and Cone 2 diagonally across both opposite slant walls without hitting the base (α < β < 90°) to separate a tilted elliptical upper cap from the lower base.',
+          'Resting each florist foam cone securely in the notched cardboard V-cradle on a protected cutting mat, an adult must perform all sawing cuts steadily in long smooth strokes with a fine serrated craft blade (keeping fingers well behind the cutting line while students observe safely): Cone 1 horizontally parallel to the base (β = 90°) to separate a flat circular upper cap from the lower frustum base, and Cone 2 diagonally across both opposite slant walls without hitting the base (α < β < 90°) to separate a tilted elliptical upper cap from the lower base.',
       },
       {
         stepNumber: 3,
         title: 'Slice Parabola (β = α) and single-branch Hyperbola (β < α) foam cones',
         instruction:
-          'Slice Cone 3 parallel to its opposite slant edge down through the base (β = α) to detach a parabolic slant side-wedge from the main body, and slice Cone 4 vertically parallel to the axis through the base (β = 0°) to detach a vertical hyperbolic side-slab showing one branch (single nappe); brush away foam dust before painting cut faces. Hand-cut foam sections illustrate qualitative plane-angle geometry rather than machine-exact curves.',
+          'Keeping the cone seated in the V-cradle on the cutting mat, an adult must perform all sawing cuts for Cone 3 parallel to its opposite slant edge down through the base (β = α) to detach a parabolic slant side-wedge from the main body, and for Cone 4 vertically parallel to the axis through the base (β = 0°) to detach a vertical hyperbolic side-slab showing one branch (single nappe). Once the blade is guarded and put away, an adult must brush foam dust onto scrap paper for bin disposal before painting the flat cut faces. Students must not independently handle cutting tools or foam dust. Hand-cut foam sections illustrate qualitative plane-angle geometry rather than machine-exact curves.',
         tip: 'Paint the exposed flat cut face of each foam cone a bright contrasting color after brushing off dust so the cross-sectional curve stands out cleanly.',
       },
       {
         stepNumber: 4,
         title: 'Insert transparent cutting-plane sheets between matching cut faces',
         instruction:
-          'Trim four plane inserts from the two colored transparency sheets and sandwich one between the separated faces of each cut cone—between the upper cap and lower base frustum for Circle and Ellipse, and between the detached side-wedge or vertical side-slab and main cone body for Parabola and Hyperbola—pinning pieces temporarily with toothpicks so sections lift apart cleanly during viva review.',
+          'An adult must cut and trim the four plane inserts from the two colored transparency sheets and blunt any sharp cut corners before handing them to students. Sandwich one insert between the separated faces of each cut cone—between the upper cap and lower base frustum for Circle and Ellipse, and between the detached side-wedge or vertical side-slab and main cone body for Parabola and Hyperbola—and under supervision pin pieces temporarily with toothpicks (kept away from eyes and face) so sections lift apart cleanly during viva review.',
       },
       {
         stepNumber: 5,
@@ -2073,8 +2087,8 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
       'Distinguish closed bounded conics from open unbounded curves and single-nappe vs. double-nappe hyperbolas.',
     ],
     safetyInstructions: [
-      'Have an adult perform straight sawing cuts through high-density florist foam cones on a protected cutting mat using the cardboard V-cradle.',
-      'Brush away fine foam dust onto scrap paper for bin disposal rather than blowing it toward eyes, and handle pointed toothpicks carefully when pinning removable cone pieces.',
+      'An adult must perform all blade cutting, sawing, base trimming, cardboard V-cradle cutting, and plastic transparency-sheet trimming (blunting any sharp cut corners) on a protected cutting mat; retract/guard blades immediately when not in use and keep fingers well behind the cutting line. Hot-wire foam cutters are strictly prohibited due to burn and thermal-fume hazards.',
+      'Wear eye protection (and a dust mask if sensitive) while sawing or brushing florist foam; brush away fine foam dust onto scrap paper for bin disposal rather than blowing it toward eyes, keep pointed toothpicks away from eyes and faces when pinning removable cone pieces, and wash hands thoroughly after handling foam, dust, or acrylic paint.',
     ],
     imageReferences: [
       {
@@ -2230,7 +2244,7 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
       currency: 'INR',
       minInr: 130,
       maxInr: 210,
-      note: 'Estimated stationery, hand-lens, and passive dust-card sampling cost in INR (sampling occurs over 48 hours passively).',
+      note: 'Estimated stationery, hand-lens, and passive dust-card sampling cost in INR (sampling occurs over 48 hours passively). Clear protective sleeves/tape, pencil or pen, and a clean dust mask use reused household or classroom items at ₹0 added cost.',
     },
     materials: [
       {
@@ -2257,6 +2271,13 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
         unit: 'piece',
         estimatedPriceInr: 45,
       },
+      {
+        name: 'Reused classroom supplies: clear protective sleeves/tape, pencil or fine pen, and clean dust mask',
+        quantity: 1,
+        unit: 'set',
+        estimatedPriceInr: 0,
+        alternativeMaterial: 'Reused household or classroom items at zero added cost',
+      },
     ],
     instructions: [
       {
@@ -2267,22 +2288,22 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
       },
       {
         stepNumber: 2,
-        title: 'Prepare two ruled passive dust-trap cards',
+        title: 'Prepare three ruled index cards (two traps and one control)',
         instruction:
-          'Draw a clean 4 × 4 cm square grid (sixteen 1 cm² cells) on two white index cards, apply a very thin transparent smear of petroleum jelly inside each grid, and label Card A "Tree-Shaded Courtyard" and Card B "Street-Facing Balcony/Gate".',
+          'Draw a clean 4 × 4 cm square grid (sixteen 1 cm² cells) on three white index cards. Apply a very thin transparent smear of petroleum jelly inside the grid on Card A ("Tree-Shaded Courtyard") and Card B ("Street-Facing Balcony/Gate"); leave Card C ("Unexposed Control") clean and place it immediately inside the sealed folder.',
       },
       {
         stepNumber: 3,
         title: 'Expose cards safely in sheltered outdoor spots for 48 hours',
         instruction:
-          'Tape both cards flat on dry, rain-sheltered ledges at ~1.5 m height inside school or home grounds (never near traffic lanes) and leave undisturbed for 48 hours alongside an unexposed clean control card kept in a sealed folder.',
+          'With adult supervision for elevated ledges or balconies (~1.5 m height), tape Card A and Card B flat on dry, rain-sheltered spots inside school or home grounds (never near traffic lanes, and avoid outdoor placement/retrieval during severe pollution or heavy smog) and leave undisturbed for 48 hours alongside sealed indoor Card C.',
       },
       {
         stepNumber: 4,
         title: 'Count settled coarse dust specks under the hand lens',
         instruction:
           'Examine five random 1 cm² grid squares per card using the 5×–10× magnifying lens to count visible settled coarse dust specks (>20–50 µm) as a relative cleanliness indicator—noting explicitly on your chart that hand-lens sticky cards do not measure microscopic PM2.5 or PM10 concentrations, which require calibrated regulatory air monitors.',
-        tip: 'Mount the dried control and sample cards inside clear tape sleeves beside a 48-hour city NAQI reading on the lower panel.',
+        tip: 'Because petroleum jelly never dries and stays tacky, enclose each sample card and the unexposed control card inside a clear protective sleeve (taped shut to prevent smearing) before mounting beside a 48-hour city NAQI reading on the lower panel.',
       },
       {
         stepNumber: 5,
@@ -2292,15 +2313,15 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
       },
     ],
     educationalExplanation:
-      'Airborne particulate matter is categorized by aerodynamic diameter: coarse PM10 particles (≤ 10 µm, roughly one-seventh the width of a 70 µm human hair) arise mainly from road dust and construction, whereas fine PM2.5 particles (≤ 2.5 µm, roughly 1/28 of a hair width) originate primarily from combustion and penetrate deep into alveoli. The National Air Quality Index (NAQI) uses calibrated optical and gravimetric monitoring stations to report six standardized bands (Good 0–50 through Severe 401–500); a classroom petroleum-jelly card and 10× lens serves as a qualitative settled coarse-dust proxy rather than a PM2.5/PM10 instrument.',
+      'Airborne particulate matter is categorized by aerodynamic diameter: coarse PM10 particles (≤ 10 µm, roughly one-seventh the width of a 70 µm human hair) arise mainly from road dust and construction, whereas fine PM2.5 particles (≤ 2.5 µm, roughly 1/28 of a hair width) originate primarily from combustion and penetrate deep into alveoli. The National Air Quality Index (NAQI) is calculated using pollutant sub-indices from calibrated regulatory monitoring stations (such as CPCB Continuous Ambient Air Quality Monitoring Stations) across six standardized bands: Good (0–50), Satisfactory (51–100), Moderate (101–200), Poor (201–300), Very Poor (301–400), and Severe (401–500). A classroom petroleum-jelly card and 10× lens serves strictly as a qualitative settled coarse-dust proxy—it cannot measure PM2.5/PM10 or produce an actual AQI reading.',
     learningObjectives: [
       'Interpret India’s six NAQI color bands and compare proportional scales of PM2.5 (2.5 µm), PM10 (10 µm), and human hair (~70 µm).',
       'Conduct a controlled passive coarse-dust deposition survey while distinguishing classroom dust proxies from calibrated PM2.5/PM10 instruments.',
       'Connect local particulate sources to practical civic and environmental mitigation policies.',
     ],
     safetyInstructions: [
-      'Place and retrieve dust-sampling cards strictly inside safe school courtyards or home balconies—never enter road traffic.',
-      'Wear a clean dust mask or wash hands thoroughly after handling exposed dust cards and petroleum jelly.',
+      'Place and retrieve dust-sampling cards strictly inside safe school courtyards or home balconies—never enter road traffic. An adult must supervise elevated balcony or ledge access, and avoid outdoor exposure during severe pollution or heavy smog episodes.',
+      'Handwashing with soap and water is required after handling exposed dust cards and petroleum jelly (wearing a mask is not a substitute for handwashing). Wear a clean dust mask when handling dusty cards or during poor outdoor air quality.',
       'Use low-odor water-based markers when coloring chart panels indoors.',
     ],
     imageReferences: [

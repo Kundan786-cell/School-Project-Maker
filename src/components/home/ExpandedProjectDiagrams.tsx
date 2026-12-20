@@ -2588,6 +2588,7 @@ export function ExpandedProjectDiagram({
     }
 
     case 'conic-sections':
+      // Cone proportion h=108, half-base=36 matches physical h=12 cm, r=4 cm (α = arctan(4/12) ≈ 18.43°).
       return (
         <DiagramFrame
           ariaLabel={ariaLabel}
@@ -2595,65 +2596,69 @@ export function ExpandedProjectDiagram({
           subtitle="Closed (Circle, Ellipse) vs Open Curves (Parabola, Hyperbola)"
         >
           {/* 1. Circle: horizontal cut perpendicular to axis */}
-          <g>
-            <polygon points="74,98 44,218 104,218" fill="#f1f5f9" stroke="#64748b" strokeWidth="1.5" />
-            <ellipse cx="74" cy="162" rx="16" ry="5" fill="#0284c7" fillOpacity="0.28" stroke="#0284c7" strokeWidth="2.2" />
-            <text x="74" y="238" textAnchor="middle" fontSize="10" fontWeight="600" fill="#0f172a">
+          <g data-cone="circle">
+            <polygon points="62,108 26,216 98,216" fill="#f1f5f9" stroke="#64748b" strokeWidth="1.5" />
+            <ellipse cx="62" cy="166" rx="19" ry="5.5" fill="#0284c7" fillOpacity="0.28" stroke="#0284c7" strokeWidth="2.2" />
+            <text x="62" y="236" textAnchor="middle" fontSize="9.8" fontWeight="600" fill="#0f172a">
               Circle
             </text>
-            <text x="74" y="252" textAnchor="middle" fontSize="8.5" fill="#475569">
+            <text x="62" y="249" textAnchor="middle" fontSize="8.3" fill="#475569">
               β = 90°
             </text>
           </g>
           {/* 2. Ellipse: tilted closed cut across both slant sides */}
-          <g>
-            <polygon points="158,98 128,218 188,218" fill="#f1f5f9" stroke="#64748b" strokeWidth="1.5" />
-            <g transform="translate(158, 164) rotate(-22)">
-              <ellipse cx="0" cy="0" rx="19" ry="7" fill="#059669" fillOpacity="0.28" stroke="#059669" strokeWidth="2.2" />
+          <g data-cone="ellipse">
+            <polygon points="154,108 118,216 190,216" fill="#f1f5f9" stroke="#64748b" strokeWidth="1.5" />
+            <g transform="translate(154, 166) rotate(-18)">
+              <ellipse cx="0" cy="0" rx="20" ry="7" fill="#059669" fillOpacity="0.28" stroke="#059669" strokeWidth="2.2" />
             </g>
-            <text x="158" y="238" textAnchor="middle" fontSize="10" fontWeight="600" fill="#0f172a">
+            <text x="154" y="236" textAnchor="middle" fontSize="9.8" fontWeight="600" fill="#0f172a">
               Ellipse
             </text>
-            <text x="158" y="252" textAnchor="middle" fontSize="8.5" fill="#475569">
+            <text x="154" y="249" textAnchor="middle" fontSize="8.3" fill="#475569">
               α &lt; β &lt; 90°
             </text>
           </g>
-          {/* 3. Parabola: open arc parallel to opposite slant generator hitting base */}
-          <g>
-            <polygon points="242,98 212,218 272,218" fill="#f1f5f9" stroke="#64748b" strokeWidth="1.5" />
+          {/* 3. Parabola: open curve parallel to left slant generator (dx/dy = -1/3) */}
+          <g data-cone="parabola">
+            <polygon points="246,108 210,216 282,216" fill="#f1f5f9" stroke="#64748b" strokeWidth="1.5" />
+            <line x1="264" y1="162" x2="246" y2="216" stroke="#92400e" strokeWidth="1" strokeDasharray="3 2" />
             <path
-              d="M225,218 Q230,146 258,160 Q256,190 254,218"
+              d="M234,216 Q248,162 264,162 Q272,186 270,216"
               fill="#d97706"
               fillOpacity="0.25"
               stroke="#d97706"
               strokeWidth="2.2"
             />
-            <text x="242" y="238" textAnchor="middle" fontSize="10" fontWeight="600" fill="#0f172a">
+            <text x="246" y="236" textAnchor="middle" fontSize="9.8" fontWeight="600" fill="#0f172a">
               Parabola
             </text>
-            <text x="242" y="252" textAnchor="middle" fontSize="8.5" fill="#475569">
+            <text x="246" y="249" textAnchor="middle" fontSize="8.3" fill="#475569">
               β = α
             </text>
           </g>
           {/* 4. Hyperbola: steep vertical cut intersecting base (single-cone branch) */}
-          <g>
-            <polygon points="326,98 296,218 356,218" fill="#f1f5f9" stroke="#64748b" strokeWidth="1.5" />
+          <g data-cone="hyperbola">
+            <polygon points="338,108 302,216 374,216" fill="#f1f5f9" stroke="#64748b" strokeWidth="1.5" />
             <path
-              d="M313,218 Q326,140 339,218"
+              d="M322,216 Q338,136 354,216"
               fill="#dc2626"
               fillOpacity="0.25"
               stroke="#dc2626"
               strokeWidth="2.2"
             />
-            <text x="326" y="238" textAnchor="middle" fontSize="10" fontWeight="600" fill="#0f172a">
+            <text x="338" y="236" textAnchor="middle" fontSize="9.8" fontWeight="600" fill="#0f172a">
               Hyperbola
             </text>
-            <text x="326" y="252" textAnchor="middle" fontSize="8.5" fill="#475569">
+            <text x="338" y="249" textAnchor="middle" fontSize="8.3" fill="#475569">
               β = 0° (1 branch)
             </text>
           </g>
-          <text x="200" y="276" textAnchor="middle" fontSize="9.2" fill="#475569">
-            Hand-Cut Solid Foam/Clay Cones · Single-Cone Hyperbola Nappe
+          <text x="200" y="272" textAnchor="middle" fontSize="8.6" fill="#334155">
+            Hand-Cut Florist Foam Cones (Adult Cutting Only) · Single-Cone Hyperbola Nappe
+          </text>
+          <text x="200" y="285" textAnchor="middle" fontSize="7.4" fill="#64748b">
+            α ≈ 18.43° (18.4° rounded, h = 12 cm, r = 4 cm) · Schematic only · Clay is non-equivalent
           </text>
         </DiagramFrame>
       );
@@ -2909,43 +2914,63 @@ export function ExpandedProjectDiagram({
     }
 
     case 'aqi-particulate-chart':
+      // 6 centered bands: width=50, gap=6 -> total=330, centered x=35..365.
       return (
         <DiagramFrame
           ariaLabel={ariaLabel}
           title="AQI Bands & Particulate Diameter Ratio"
-          subtitle="NAQI Tiers · Proportional PM10 (10 µm) & PM2.5 (2.5 µm) vs Hair"
+          subtitle="India NAQI Tiers · PM10 (10 µm) & PM2.5 (2.5 µm) vs Hair (70 µm)"
         >
-          {[
-            { label: 'Good', color: '#16a34a', x: 44 },
-            { label: 'Satisfactory', color: '#84cc16', x: 100 },
-            { label: 'Moderate', color: '#eab308', x: 156 },
-            { label: 'Poor', color: '#f97316', x: 212 },
-            { label: 'Very Poor', color: '#dc2626', x: 268 },
-            { label: 'Severe', color: '#991b1b', x: 324 },
-          ].map((band) => (
-            <g key={band.label}>
-              <rect x={band.x} y="92" width="46" height="34" rx="4" fill={band.color} />
-              <text x={band.x + 23} y="142" textAnchor="middle" fontSize="9" fill="#334155">
-                {band.label}
-              </text>
-            </g>
-          ))}
-          {/* Proportional diameters scaled to Hair (70 µm = r 28px -> PM10 = r 4px, PM2.5 = r 1.5px) */}
-          <circle cx="116" cy="204" r="28" fill="#cbd5e1" stroke="#475569" strokeWidth="1.5" />
-          <circle cx="222" cy="204" r="4" fill="#64748b" stroke="#334155" />
-          <circle cx="304" cy="204" r="10" fill="none" stroke="#94a3b8" strokeDasharray="2 2" />
-          <circle cx="304" cy="204" r="1.5" fill="#0f172a" />
-          <text x="116" y="248" textAnchor="middle" fontSize="9" fill="#334155">
+          <g data-component="naqi-bands">
+            {[
+              { label: 'Good', range: '0–50', color: '#16a34a', textColor: '#ffffff', x: 35 },
+              { label: 'Satisfactory', range: '51–100', color: '#84cc16', textColor: '#0f172a', x: 91 },
+              { label: 'Moderate', range: '101–200', color: '#eab308', textColor: '#0f172a', x: 147 },
+              { label: 'Poor', range: '201–300', color: '#f97316', textColor: '#0f172a', x: 203 },
+              { label: 'Very Poor', range: '301–400', color: '#dc2626', textColor: '#ffffff', x: 259 },
+              { label: 'Severe', range: '401–500', color: '#991b1b', textColor: '#ffffff', x: 315 },
+            ].map((band) => (
+              <g key={band.label}>
+                <rect x={band.x} y="90" width="50" height="30" rx="4" fill={band.color} />
+                <text x={band.x + 25} y="109" textAnchor="middle" fontSize="7.4" fontWeight="700" fill={band.textColor} fontFamily="IBM Plex Mono, monospace">
+                  {band.range}
+                </text>
+                <text x={band.x + 25} y="135" textAnchor="middle" fontSize="8.3" fontWeight="500" fill="#334155">
+                  {band.label}
+                </text>
+              </g>
+            ))}
+          </g>
+          {/* Proportional diameters scaled to Hair (70 µm = r 28px -> exact PM10 r=4px, exact PM2.5 r=1.0px; PM2.5 dot shown r=1.5px for visibility) */}
+          <circle cx="110" cy="196" r="28" fill="#cbd5e1" stroke="#475569" strokeWidth="1.5" />
+          <circle cx="212" cy="196" r="4" fill="#64748b" stroke="#334155" />
+          <g data-component="pm25-highlight-ring">
+            <circle cx="306" cy="196" r="10" fill="none" stroke="#94a3b8" strokeDasharray="2 2" />
+            <circle cx="306" cy="196" r="1.5" fill="#0f172a" />
+            <text x="306" y="177" textAnchor="middle" fontSize="6.7" fill="#64748b">
+              Highlight ring
+            </text>
+            <text x="306" y="184" textAnchor="middle" fontSize="6.5" fill="#64748b">
+              (not to scale)
+            </text>
+          </g>
+          <text x="110" y="238" textAnchor="middle" fontSize="8.8" fill="#334155">
             Hair (70 µm)
           </text>
-          <text x="222" y="248" textAnchor="middle" fontSize="9" fill="#334155">
+          <text x="212" y="238" textAnchor="middle" fontSize="8.8" fill="#334155">
             PM10 (10 µm)
           </text>
-          <text x="304" y="248" textAnchor="middle" fontSize="9" fill="#334155">
+          <text x="306" y="238" textAnchor="middle" fontSize="8.8" fill="#334155">
             PM2.5 (2.5 µm)
           </text>
-          <text x="200" y="274" textAnchor="middle" fontSize="9" fill="#55657a">
-            PM10 ≈ 1/7 &amp; PM2.5 ≈ 1/28 Hair Width · Sticky Cards Audit Coarse Dust
+          <text x="306" y="248" textAnchor="middle" fontSize="6.7" fill="#64748b">
+            dot enlarged (r=1.5 vs 1.0 px)
+          </text>
+          <text x="200" y="271" textAnchor="middle" fontSize="7.7" fill="#334155">
+            PM10 ≈ 1/7 &amp; PM2.5 ≈ 1/28 Hair Width · NAQI uses calibrated station sub-indices
+          </text>
+          <text x="200" y="284" textAnchor="middle" fontSize="7.3" fill="#64748b">
+            Sticky dust cards audit visible coarse dust only — cannot measure PM2.5 or AQI
           </text>
         </DiagramFrame>
       );
