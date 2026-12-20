@@ -145,13 +145,13 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
       'Demonstration only: filtered test water from a classroom model is not microbiologically sterile, may still contain dissolved salts or microbes, and must never be drunk.',
       'Never run the submersible DC pump dry; keep it completely submerged in pre-strained water whenever connected to the 6V solar panel to avoid motor overheating.',
       'Wash hands thoroughly with soap and clean water immediately after handling muddy test water, wet charcoal, and demonstration containers.',
-      'Request adult help when cutting plastic bottles or mounting supports, and never connect the water pump to household AC mains power.',
+      'An adult must perform all cutting of plastic bottles and mounting supports; never connect the water pump to household AC mains power.',
     ],
     imageReferences: [
       {
         visualKey: 'solar-purifier',
-        alt: 'Illustrative stacked-acrylic demonstration model showing pre-settling chamber, pre-strainer, submersible DC pump, gravel, sand, activated charcoal layers, and non-potable filtered test water beaker',
-        caption: 'Illustrative stacked-acrylic demonstration setup showing the same pre-strainer, gravel, sand, and charcoal stages; student builds use the four-bottle tubing arrangement listed below (non-potable test water only).',
+        alt: 'ILLUSTRATIVE ONLY, NOT PHYSICALLY VALIDATED: stacked-acrylic demonstration model depicting pre-settling chamber, pre-strainer, submersible DC pump, gravel, sand, activated charcoal layers, and non-potable filtered test water beaker (actual student build uses the four-bottle tubing arrangement)',
+        caption: 'ILLUSTRATIVE ONLY — NOT PHYSICALLY VALIDATED. Illustrative stacked-acrylic demonstration setup depicting a rigid tiered acrylic tower with shared pre-strainer, gravel, sand, and charcoal stages; actual student builds use the four-bottle tubing arrangement listed below, not the depicted acrylic tower (non-potable test water only — filtered water must never be drunk).',
       },
     ],
     isFeatured: true,
@@ -279,15 +279,15 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
       'Compare temporary electromagnets with permanent magnets and apply safe alkaline-cell disconnection and joint-insulation practices.',
     ],
     safetyInstructions: [
-      'Adult supervision is required when sanding enamel, boring pivot holes, inspecting insulated splices before inserting batteries, and performing a supervised physical temperature/insulation test before student classroom use.',
+      'An adult must perform enamel sanding, pivot-hole boring, insulated-splice inspection before inserting batteries, and the supervised physical temperature/insulation test before student classroom use (direct adult supervision is required throughout).',
       'Power strictly with two ordinary non-rechargeable 1.5V AA alkaline cells (3V nominal) only; never use 3.7V lithium-ion (14500) cells, rechargeable lithium-ion cells, higher-voltage battery packs, or AC supplies.',
       'Always switch OFF immediately after each lift test, gently touch-check the insulated coil and battery pack with the back of a finger, and remove one AA cell immediately if either feels warm, when unattended, or during storage.',
     ],
     imageReferences: [
       {
         visualKey: 'electromagnetic-crane',
-        alt: 'Student Physics working model of a wooden electromagnetic crane with three guide pulleys, lower tie-off cleat, suspension cord, copper solenoid coil, 3V AA battery pack, and toggle switch lifting paperclips',
-        caption: 'Three-pulley copper solenoid crane with fixed lower tie-off cleat, 3V AA battery holder, and toggle switch.',
+        alt: 'ILLUSTRATIVE ONLY, NOT PHYSICALLY VALIDATED: wooden electromagnetic crane showing three guide pulleys, suspension cord, copper solenoid coil with exposed uninsulated leads, Duracell/BATTERY 3V pack label (actual build requires two ordinary non-rechargeable 1.5V alkaline AA cells), toggle switch, no visible lower tie-off cleat, and ~10–12 illustrative paperclips',
+        caption: 'ILLUSTRATIVE ONLY — NOT PHYSICALLY VALIDATED. The illustration shows exposed uninsulated coil leads (actual builds must fully insulate splices/terminals), a Duracell/BATTERY 3V pack depiction (actual build requires strictly two ordinary non-rechargeable 1.5V alkaline AA cells), a lower tie-off cleat that is not visibly depicted, and approximately 10–12 paperclips that are illustrative and unvalidated; thermal safety and pickup performance are NOT PHYSICALLY VALIDATED.',
       },
     ],
     isFeatured: true,
@@ -460,7 +460,7 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
         stepNumber: 1,
         title: 'Build the straight-walled cell wall tray and cytoplasm base',
         instruction:
-          'From the single 30 × 25 cm foam-board or heavy cardboard sheet, cut a chamfered octagonal (straight-sided beveled rectangle) base plus 1.5 cm straight mitered rim strips around all eight edges for the outer cell wall, form the thinner inner plasma membrane border from sheet offcuts (or rolled green clay), and paint the interior pale green for cytoplasm.',
+          'From the single 30 × 25 cm (300 × 250 mm), 5 mm thick foam-board or heavy cardboard sheet, follow the proposed (mathematically laid out, not physically validated) 17-piece nesting using a conservative 3.0 mm total cutting lane (provisionally 0.5 mm unverified blade kerf plus 2.5 mm post-cut clearance; base touches the sheet’s left and bottom edges, assuming square factory edges): cut a chamfered octagonal (straight-sided beveled rectangle) base measuring 240 × 190 mm with four 25 × 25 mm, 45° corner chamfers; cut eight 15 mm-high straight mitered outer rim strips (22.5° end miters) glued ON TOP of the base edges for the outer cell wall (230 × 180 mm inner cavity); form the thinner inner plasma membrane border from sheet offcuts as eight 5 mm-thick strips standing 8 mm high against the inside of the outer rim (leaving a 220 × 170 mm clear cytoplasm cavity; or use rolled green clay); and paint the interior pale green for cytoplasm.',
       },
       {
         stepNumber: 2,
@@ -496,7 +496,7 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
       'Connect each organelle’s form—such as folded mitochondrial cristae or stacked grana—to its physiological function.',
     ],
     safetyInstructions: [
-      'Ask an adult to score and miter-cut thick 5 mm foam board or cardboard if using a craft knife.',
+      'An adult must perform all scoring, straight cutting, and miter cutting of thick 5 mm foam board or cardboard whenever cutting tools or a craft knife are used.',
       'Optional salt-dough oven drying (~90–100 °C on parchment) requires adult supervision and applies strictly to unmounted dough organelles before cooling and gluing—never place the foam-board tray or PVA-glued assembly inside an oven.',
       'Use non-toxic, water-based modeling clay and poster/acrylic paints in a ventilated area, and handle pointed toothpicks carefully when inserting label flags.',
     ],
@@ -782,13 +782,13 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
         stepNumber: 2,
         title: 'Cut and laminate double-ply cradle wedges, backing bridges, and end caps',
         instruction:
-          'From the 19.5 × 36 cm leftover stock, cut four 5.0 × 5.0 cm squares and slice each diagonally into 8 right-triangle wedges (7.07 cm hypotenuse); glue pairs face-to-face with PVA craft glue and press flat for ~5–10 minutes until initial setting holds the plies together, forming four double-ply cradle wedges (~5–6 mm thick). Also cut two 5.0 × 6.8 cm continuous backing bridges and two 6.0 × 6.0 cm light-blocking end caps.',
+          'From the 19.5 × 36 cm leftover stock, cut four 5.0 × 5.0 cm squares and slice each diagonally into 8 right-triangle wedges (7.07 cm hypotenuse); glue pairs face-to-face with PVA craft glue and press flat for ~5–10 minutes until initial setting holds the plies together, forming four double-ply cradle wedges targeting 4.0 mm total thickness per side (using ~2 mm single-ply stock; acrylic mirrors remain the default). Also cut two 5.0 × 6.8 cm continuous backing bridges and two 6.0 × 6.0 cm light-blocking end caps.',
       },
       {
         stepNumber: 3,
         title: 'Glue double-ply side wedges flat, then fold and seal the tube',
         instruction:
-          'Glue one double-ply 5 × 5 cm wedge onto each Left and Right interior side panel aligned with the top-back 45-degree guide lines, and glue the second pair along the bottom-front 45-degree guide lines (forming 2.5–4.0 mm seating ledges per side behind the mirror path without encroaching on the 4.4 cm optical aperture). Score cleanly along the panel crease lines, fold into a rigid ~5.4 × 5.4 cm internal square column with the 1.5 cm overlap tab on the outside, and tape the exterior seam tightly.',
+          'Glue one 4.0 mm double-ply 5 × 5 cm wedge onto each Left and Right interior side panel aligned with the top-back 45-degree guide lines, and glue the second pair along the bottom-front 45-degree guide lines (forming 4.0 mm seating ledges per side behind the default acrylic mirror path, yielding 46 mm expected inner clear width inside the 54 mm column and +1 mm clearance margin per side against the 44 mm [4.4 cm] optical aperture target; verify actual corrugated-stock thickness during dry-fit). Score cleanly along the panel crease lines, fold into a rigid ~5.4 × 5.4 cm internal square column with the 1.5 cm overlap tab on the outside, and tape the exterior seam tightly.',
       },
       {
         stepNumber: 4,
@@ -1038,7 +1038,7 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
         stepNumber: 3,
         title: 'Build the top fixed hinge (Top-Right), inverted top guide (Top-Left), and 1.5 cm rest spacer',
         instruction:
-          'Never fix both top cross-axles to the platform or the scissor frame will lock rigidly. Glue two layered cardboard hinge tabs beneath the right underside of the 13 × 11 cm platform (Top-Right fixed pivot, ~12 mm below platform underside). For the top guide, trim the other 4 guide craft sticks to ~6.5–7.0 cm (2 upper runner rails + 2 underside retaining bridges—sized to clear the Top-Right hinge tabs ~9.4 cm away) and build two matching inverted 4.5 cm captured guide slots on the left platform underside inboard of the scissor arms to capture the Top-Left cross-axle using 4 mm end-spacers (~1 mm total vertical clearance, ~0.5 mm per side). Next, construct a 1.5 cm-tall starting rest spacer from stacked corrugated cardboard layers glued together (one flat ~2 mm craft stick cannot provide 1.5 cm height; optionally cap top/bottom with the 2 reserved spacer sticks). Place this un-glued 1.5 cm spacer flat on the base beneath the lower Stage 1 arms ~2.3–2.5 cm inward from the Bottom-Right fixed pivot—well clear of the Bottom-Left sliding guide and syringe push-collar—so the frame rests at ~20° before actuation; leave it un-glued as a rest/reset stop so the arms lift cleanly off it during travel and settle back to ~20° when retracted.',
+          'Never fix both top cross-axles to the platform or the scissor frame will lock rigidly. Glue two layered cardboard hinge tabs beneath the right underside of the 13 × 11 cm platform (Top-Right fixed pivot, ~12 mm below platform underside). For the top guide, trim the other 4 guide craft sticks to ~6.5–7.0 cm (2 upper runner rails + 2 underside retaining bridges—sized to clear the Top-Right hinge tabs ~9.4 cm away) and build two matching inverted 4.5 cm captured guide slots on the left platform underside inboard of the scissor arms to capture the Top-Left cross-axle using 4 mm end-spacers (~1 mm total vertical clearance, ~0.5 mm per side). Next, construct a 1.5 cm-tall starting rest spacer from stacked corrugated cardboard layers glued together (one flat ~2 mm craft stick cannot provide 1.5 cm height; optionally cap top/bottom with the 2 reserved spacer sticks). Place this un-glued 1.5 cm spacer flat on the base beneath the lower Stage 1 arms ~2.3–2.5 cm inward from the Bottom-Right fixed pivot—well clear of the Bottom-Left sliding guide and syringe push-collar—so the frame rests at ~20° before actuation; note that this 1.5 cm spacer contact position depends directly on your measured craft-stick width (do not treat an assumed stick width as a verified physical dimension—adjust placement by dry-fitting your actual sticks). Leave the spacer un-glued as a rest/reset stop so the arms lift cleanly off it during travel and settle back to ~20° when retracted.',
       },
       {
         stepNumber: 4,
@@ -1051,7 +1051,7 @@ export const SAMPLE_HOMEPAGE_PROJECTS: readonly SchoolProject[] = [
         stepNumber: 5,
         title: 'Verify smooth unloaded travel first, then test a conservative ~100 g analytical load',
         instruction:
-          'Confirm Stage 1 arms are resting on the 1.5 cm spacer (~20°), then press the 10 ml master plunger slowly with steady, gentle pressure: displacing ~9.6 ml (based on assumed ~14.7 mm / ~19.9 mm syringe bores) drives ~3.1 cm of collinear horizontal slave stroke, contracting pivot span from ~9.4 cm to ~6.3 cm and lifting the level platform ~7.5–8.5 cm vertically (20° to ~51°). Test smooth movement empty first, then center a light ~100 g empty cardboard box on the top platform—never force a stalled plunger, and verify your build’s practical capacity gradually (analytically derived, not physically load-tested here).',
+          'Confirm Stage 1 arms are resting on the 1.5 cm spacer (~20°), then press the 10 ml master plunger slowly with steady, gentle pressure: displacing 9.6 ml (based on assumed ~14.7 mm / ~19.9 mm syringe bores) drives ~3.1 cm of collinear horizontal slave stroke, contracting pivot span from ~9.4 cm to ~6.3 cm for a canonical ideal calculated vertical lift of 8.6747 cm (20° to ~51°). In practice, slight air compression, tubing compliance, or incomplete stroke typically yields lower displaced volumes—ideal calculated lifts for practical estimates are 8.3527 cm at 9.0 ml and 8.4618 cm at 9.2 ml. Test smooth movement empty first, then center a light ~100 g empty cardboard box on the top platform—never force a stalled plunger; the ~100 g load calculation is ideal and NOT PHYSICALLY VALIDATED, so verify your build’s practical capacity gradually.',
       },
     ],
     educationalExplanation:

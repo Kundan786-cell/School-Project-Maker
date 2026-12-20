@@ -177,7 +177,7 @@ test('Task 2D.2 safety and scientific accuracy invariants hold across corrected 
   assert.ok(periscope.instructions[1]?.instruction.includes('initial setting'));
   assert.ok(periscope.instructions[1]?.instruction.includes('5.0 × 6.8 cm'));
   assert.ok(periscope.instructions[1]?.instruction.includes('6.0 × 6.0 cm'));
-  assert.ok(periscope.instructions[2]?.instruction.includes('2.5–4.0 mm seating ledges'));
+  assert.ok(periscope.instructions[2]?.instruction.includes('4.0 mm seating ledges per side'));
   assert.ok(periscope.instructions[2]?.instruction.includes('fold into a rigid'));
   assert.ok(periscope.instructions[3]?.instruction.includes('5.0 × 6.8 cm cardboard backing bridge'));
   assert.ok(periscope.instructions[3]?.instruction.includes('manufacturer’s label'));
@@ -393,11 +393,11 @@ test('Task 2E.2.3 hydraulic scissor lift kinematics, pivot constraints, material
   assert.ok(hydraulic.instructions[2]?.instruction.includes('stacked corrugated cardboard layers'));
   assert.ok(hydraulic.instructions[2]?.instruction.includes('one flat ~2 mm craft stick cannot provide 1.5 cm height'));
   assert.ok(hydraulic.instructions[2]?.instruction.includes('~2.3–2.5 cm inward from the Bottom-Right fixed pivot'));
-  assert.ok(hydraulic.instructions[2]?.instruction.includes('leave it un-glued'));
+  assert.ok(hydraulic.instructions[2]?.instruction.includes('Leave the spacer un-glued'));
   assert.ok(hydraulic.instructions[3]?.instruction.includes('Measure your actual 20 ml syringe barrel outside diameter (assumed ~22 mm'));
   assert.ok(hydraulic.instructions[3]?.instruction.includes('U-slotted cardboard thrust block'));
   assert.ok(hydraulic.instructions[3]?.instruction.includes('push-collar'));
-  assert.ok(hydraulic.instructions[4]?.instruction.includes('analytically derived, not physically load-tested'));
+  assert.ok(hydraulic.instructions[4]?.instruction.includes('ideal and NOT PHYSICALLY VALIDATED'));
 });
 
 test('every sample project has unique id and valid slug', () => {
@@ -2936,10 +2936,10 @@ test('Task 2F.5.3-W1B-A: P7, P9 and P10 enforce direct adult-control safety word
     '9635437533645d33c334aa4fbdacb8a72787ddb5d1e8a56c4ff29ab1ef905f6f',
   );
 
-  // All relevant instructions[] step bodies across P7-P10 and the entire 20-project catalogue remain unchanged
+  // P7/P9 updated under authorized W2D-IMPLEMENT (Steps 2-3 and Steps 3 & 5 only); pre-W2D were 874ef897... and 372f94e4...
   assert.equal(
     sha(p7.instructions),
-    '874ef89724001d1518093a10b3bcd690be8c7e02dc028f4474fbfb478284cccd',
+    '36187a20124d3f9ca738044ed697e555452f1e44e43dde3025d9aa5ae1336a46',
   );
   assert.equal(
     sha(p8.instructions),
@@ -2947,16 +2947,16 @@ test('Task 2F.5.3-W1B-A: P7, P9 and P10 enforce direct adult-control safety word
   );
   assert.equal(
     sha(p9.instructions),
-    '372f94e4eb9e6e955a0dc9b9fddf9dee3b3792d528c9a65eb3822e6c888a05d3',
+    'd5604c925181d1f035dc4b49f6866af8dbd9363c85faa0f6b79e4a796bf06b81',
   );
   assert.equal(
     sha(p10.instructions),
     '9fa217ce7d3a8cca5f7aaa7eb3bed25f39a2706ad431f2d76db2d58291ccf83d',
   );
-  // Updated after authorized W2C-IMPLEMENT and W2C-F1 (P18 Step 3 adult dust-disposal clarification); pre-W2C-F1 was 387b4db7...
+  // Updated after authorized W2D-IMPLEMENT (P4 Step 1, P7 Steps 2-3, P9 Steps 3 & 5); pre-W2D (post-W2C-F1) was 042eda0d...
   assert.equal(
     sha(SAMPLE_HOMEPAGE_PROJECTS.map((p) => ({ id: p.id, instructions: p.instructions }))),
-    '042eda0d56300dad3b467158711e0c13536b8e7417ce5415e47ee2cf079f8b7d',
+    'e2aa39d78e8659533e9b85d2703e55455e7a0a676c4d7c7dbe526abb71820969',
   );
 });
 
@@ -3089,10 +3089,10 @@ test('Task 2F.5.3-W2B-IMPLEMENT: P11 adult-control safety and P12 optional purpl
     sha(p12.instructions),
     '3857058bb6ef6450bbc5f11478114780e678487d6e3c88234c49aeba7db8f84e',
   );
-  // Updated after authorized W2C-IMPLEMENT and W2C-F1 (P18 Step 3 adult dust-disposal clarification); pre-W2C-F1 was 387b4db7...
+  // Updated after authorized W2D-IMPLEMENT (P4 Step 1, P7 Steps 2-3, P9 Steps 3 & 5); pre-W2D (post-W2C-F1) was 042eda0d...
   assert.equal(
     sha(SAMPLE_HOMEPAGE_PROJECTS.map((p) => ({ id: p.id, instructions: p.instructions }))),
-    '042eda0d56300dad3b467158711e0c13536b8e7417ce5415e47ee2cf079f8b7d',
+    'e2aa39d78e8659533e9b85d2703e55455e7a0a676c4d7c7dbe526abb71820969',
   );
 });
 
@@ -3168,14 +3168,120 @@ test('Task 2F.5.3-W2C-IMPLEMENT: P3, P18, and P20 enforce owner-authorized safet
   assert.equal(sha(p20.instructions[0]), 'f4fdfdf2dc3ffad0e6bdf55afe6a9cd1be0f0c26fabc2115b0cd3ade8ce0168d');
   assert.equal(sha(p20.instructions[4]), 'ca6843551d1743b6d77f071668b6c8b02f8420d58c858cfb6845d73aadae5db8');
   const excluded = new Set(['natural-ph-indicator-lab', 'conic-sections-3d-cone', 'aqi-particulate-pollution-chart']);
+  // Updated after authorized W2D-IMPLEMENT (P4 Step 1, P7 Steps 2-3, P9 Steps 3 & 5); pre-W2D was 94ccc592...
   assert.equal(
     sha(SAMPLE_HOMEPAGE_PROJECTS.filter((p) => !excluded.has(p.id)).map((p) => ({ id: p.id, instructions: p.instructions }))),
-    '94ccc592f6814b9055cd501a6bef05fd9b584c32352892fcdfc2a5a74748a3df',
+    '0c1a59ac7c45a44b834845f58bab921ceb613e607f7fe1023384831e237877eb',
   );
-  // Recalculated post-W2C-F1 ALL20 instructions[] aggregate hash (pre-W2C-F1: 387b4db7..., pre-W2C: 99d2c03f...)
+  // Recalculated post-W2D-IMPLEMENT ALL20 instructions[] aggregate hash (pre-W2D / post-W2C-F1: 042eda0d...)
   assert.equal(
     sha(SAMPLE_HOMEPAGE_PROJECTS.map((p) => ({ id: p.id, instructions: p.instructions }))),
-    '042eda0d56300dad3b467158711e0c13536b8e7417ce5415e47ee2cf079f8b7d',
+    'e2aa39d78e8659533e9b85d2703e55455e7a0a676c4d7c7dbe526abb71820969',
+  );
+});
+
+test('Task 2F.5.4-W2D-IMPLEMENT: P1, P2, P4, P7, and P9 apply owner-authorized disclosures, safety, geometry, and calculations while preserving P8, P10, and protected locks', () => {
+  const byId = new Map(SAMPLE_HOMEPAGE_PROJECTS.map((p) => [p.id, p]));
+  const sha = (value: unknown) =>
+    createHash('sha256').update(JSON.stringify(value)).digest('hex');
+
+  const p1 = byId.get('solar-water-purifier');
+  const p2 = byId.get('electromagnetic-crane');
+  const p4 = byId.get('plant-cell-3d-cross-section');
+  const p7 = byId.get('periscope-reflection-model');
+  const p8 = byId.get('solar-oven-box-cooker');
+  const p9 = byId.get('hydraulic-syringe-lift');
+  const p10 = byId.get('ohms-law-series-parallel-board');
+  assert.ok(p1 && p2 && p4 && p7 && p8 && p9 && p10);
+
+  // P1: illustrative-only + not physically validated disclosures, adult-performed cutting, ₹335 unchanged
+  const p1Img = p1.imageReferences[0];
+  assert.match(p1Img?.alt ?? '', /ILLUSTRATIVE ONLY/i);
+  assert.match(p1Img?.alt ?? '', /NOT PHYSICALLY VALIDATED/i);
+  assert.match(p1Img?.alt ?? '', /four-bottle tubing arrangement/i);
+  assert.match(p1Img?.caption ?? '', /ILLUSTRATIVE ONLY/i);
+  assert.match(p1Img?.caption ?? '', /NOT PHYSICALLY VALIDATED/i);
+  assert.match(p1Img?.caption ?? '', /illustrative stacked-acrylic demonstration/i);
+  assert.match(p1Img?.caption ?? '', /four-bottle tubing arrangement/i);
+  assert.match(p1Img?.caption ?? '', /never be drunk/i);
+  assert.match(p1.safetyInstructions[3] ?? '', /An adult must perform all cutting of plastic bottles and mounting supports/i);
+  assert.equal(p1.materials.reduce((s, m) => s + m.estimatedPriceInr, 0), 335);
+
+  // P2: illustrative-only + exposed leads + Duracell/BATTERY 3V + ~10–12 paperclips + missing cleat + thermal warning, adult-performed ops, ₹420 unchanged
+  const p2Img = p2.imageReferences[0];
+  assert.match(p2Img?.alt ?? '', /ILLUSTRATIVE ONLY/i);
+  assert.match(p2Img?.alt ?? '', /NOT PHYSICALLY VALIDATED/i);
+  assert.match(p2Img?.caption ?? '', /exposed uninsulated coil leads/i);
+  assert.match(p2Img?.caption ?? '', /Duracell\/BATTERY 3V/i);
+  assert.match(p2Img?.caption ?? '', /two ordinary non-rechargeable 1\.5V alkaline AA cells/i);
+  assert.match(p2Img?.caption ?? '', /10–12 paperclips/i);
+  assert.match(p2Img?.caption ?? '', /not visibly depicted/i);
+  assert.match(p2Img?.caption ?? '', /thermal safety and pickup performance are NOT PHYSICALLY VALIDATED/i);
+  assert.match(p2.safetyInstructions[0] ?? '', /An adult must perform enamel sanding, pivot-hole boring/i);
+  assert.match(p2.safetyInstructions[0] ?? '', /adult supervision/i);
+  assert.equal(p2.materials.reduce((s, m) => s + m.estimatedPriceInr, 0), 420);
+
+  // P4: approved 240×190 chamfered octagon, ON-TOP rim, 8 mm inner border, 3 mm lane, adult-performed cutting, ₹235 unchanged
+  const p4Step1 = p4.instructions[0]?.instruction ?? '';
+  assert.match(p4Step1, /30 × 25 cm/);
+  assert.match(p4Step1, /300 × 250 mm/);
+  assert.match(p4Step1, /240 × 190 mm/);
+  assert.match(p4Step1, /25 × 25 mm, 45°/);
+  assert.match(p4Step1, /ON TOP/i);
+  assert.match(p4Step1, /8 mm high/);
+  assert.match(p4Step1, /3\.0 mm total cutting lane/);
+  assert.match(p4Step1, /0\.5 mm unverified blade kerf plus 2\.5 mm post-cut clearance/);
+  assert.match(p4Step1, /17-piece nesting/);
+  assert.match(p4Step1, /not physically validated/i);
+  assert.match(p4Step1, /chamfered octagonal/i);
+  assert.match(p4Step1, /offcuts/i);
+  assert.match(p4.safetyInstructions[0] ?? '', /An adult must perform all scoring, straight cutting, and miter cutting/i);
+  assert.equal(p4.materials.reduce((s, m) => s + m.estimatedPriceInr, 0), 235);
+
+  // P7: Steps 2-3 updated to 4.0 mm wedge, 46 mm clear width, 44 mm aperture, +1 mm margin/side, acrylic default, Wave 1B-A safety lock, ₹120 unchanged
+  assert.match(p7.instructions[1]?.instruction ?? '', /4\.0 mm total thickness per side/i);
+  assert.match(p7.instructions[1]?.instruction ?? '', /acrylic mirrors remain the default/i);
+  assert.match(p7.instructions[2]?.instruction ?? '', /4\.0 mm seating ledges per side/i);
+  assert.match(p7.instructions[2]?.instruction ?? '', /46 mm expected inner clear width/i);
+  assert.match(p7.instructions[2]?.instruction ?? '', /\+1 mm clearance margin per side/i);
+  assert.match(p7.instructions[2]?.instruction ?? '', /44 mm/);
+  assert.equal(sha(p7.safetyInstructions), 'db3d67910cc3c8ff949d24ee918e5e7d4fd3619686a7edc24d73b951df419da4');
+  assert.equal(p7.materials.reduce((s, m) => s + m.estimatedPriceInr, 0), 120);
+
+  // P9: Steps 3 & 5 updated with craft-stick-width caveat, full-precision 8.6747 / 8.3527 / 8.4618 cm lifts, unvalidated 100 g load, Wave 1B-A safety lock, ₹200 unchanged
+  assert.match(p9.instructions[2]?.instruction ?? '', /measured craft-stick width/i);
+  assert.match(p9.instructions[2]?.instruction ?? '', /do not treat an assumed stick width as a verified physical dimension/i);
+  assert.match(p9.instructions[4]?.instruction ?? '', /9\.6 ml/);
+  assert.match(p9.instructions[4]?.instruction ?? '', /8\.6747 cm/);
+  assert.match(p9.instructions[4]?.instruction ?? '', /9\.0 ml/);
+  assert.match(p9.instructions[4]?.instruction ?? '', /8\.3527 cm/);
+  assert.match(p9.instructions[4]?.instruction ?? '', /9\.2 ml/);
+  assert.match(p9.instructions[4]?.instruction ?? '', /8\.4618 cm/);
+  assert.match(p9.instructions[4]?.instruction ?? '', /100 g load calculation is ideal and NOT PHYSICALLY VALIDATED/i);
+  assert.equal(sha(p9.safetyInstructions), '200b5c00996c4e1bf4519177013aaf0f4da2519b1a76cd68655b87adf576754c');
+  assert.equal(p9.materials.reduce((s, m) => s + m.estimatedPriceInr, 0), 200);
+
+  // Strict step-level, P1/P2 instruction, P8/P10 full & safety, and 17-unrelated-project locks
+  assert.equal(sha(p1.instructions), 'faf60b271d0e53057e6da3faa3b3f0ee63e6adf3a79293a51c628a50d0b80c5b');
+  assert.equal(sha(p2.instructions), 'b1bb9c63fd42a3d1c4fa8f9110dff804d401566cd29a6d6eeea0705d571723d3');
+  assert.equal(sha(p4.instructions.slice(1)), '8a312ea9495a0b78b17c49d0f12d2198dcb7e863925641b463254bd632867905');
+  assert.equal(sha(p7.instructions[0]), 'c144b69b3ae664ecb448963a41de1e3c5f730e629cbc0462b02f9d5f0f6526e0');
+  assert.equal(sha(p7.instructions.slice(3)), '20eda430d97a976131aa3f0d1ea6caee663ea2fd18c99c514e14284d56f98e09');
+  assert.equal(sha(p9.instructions.slice(0, 2)), '06280a6a9531c35244e137995fec6ed76f012b367646613d7294db6216d9e7cb');
+  assert.equal(sha(p9.instructions[3]), 'de37dfbba112a327fa02c2e1d97dff4d6afbc014dba12ce8638282f3004b5823');
+  assert.equal(sha(p9.instructions.slice(5)), '4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945');
+  assert.equal(sha(p8), '9635437533645d33c334aa4fbdacb8a72787ddb5d1e8a56c4ff29ab1ef905f6f');
+  assert.equal(sha(p8.safetyInstructions), 'c07d5b1d3b5c8632e797b16313257cc59b9176a8fb42e19ec1e634e0fb00cfcc');
+  assert.equal(sha(p10), '8b4427f3611b5b8eb43877c83f54f254353b565282c42a5b26646b8a6ab7c018');
+  assert.equal(sha(p10.safetyInstructions), '169f67638f30425f4dc86a696b4a5aa08459b0cdea8719a7415087169281adf7');
+  const w2dModified = new Set(['plant-cell-3d-cross-section', 'periscope-reflection-model', 'hydraulic-syringe-lift']);
+  assert.equal(
+    sha(SAMPLE_HOMEPAGE_PROJECTS.filter((p) => !w2dModified.has(p.id)).map((p) => ({ id: p.id, instructions: p.instructions }))),
+    'e374bc507334dfcc079696d33fa4df7902c805ed94f3da68280f5940a65ca4c8',
+  );
+  assert.equal(
+    sha(SAMPLE_HOMEPAGE_PROJECTS.map((p) => ({ id: p.id, instructions: p.instructions }))),
+    'e2aa39d78e8659533e9b85d2703e55455e7a0a676c4d7c7dbe526abb71820969',
   );
 });
 
